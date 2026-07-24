@@ -29,7 +29,7 @@ export const HomeScreen = () => {
   });
 
   return (
-    <main className="px-6 animate-fade-in pb-32">
+    <main className="px-6 w-full animate-fade-in pb-32">
       <div className="relative mb-6 shadow-sm rounded-full bg-white border border-zinc-100">
         <Search className="absolute left-4 top-4 text-zinc-400" size={20} />
         <input

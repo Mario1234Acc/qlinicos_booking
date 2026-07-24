@@ -89,7 +89,7 @@ export const RoleSelectionScreen = () => {
           onClick={() => {
             if (!selected) return;
             if (selected === 'CLINIC') {
-              navigate('/clinic/dashboard');
+              navigate('/clinic');
               return;
             }
             navigate('/patient/home');

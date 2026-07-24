@@ -16,13 +16,13 @@ import type { Appointment, Clinic, Doctor } from '../../types';
 import { ClinicAppointment } from './ClinicAppointment';
 
 interface ClinicDashboardScreenProps {
+  activeTab: 'Home' | 'Appointment' | 'Profile';
   appointments: Appointment[];
   updateAppointment: (id: number, updates: Partial<Appointment>) => void;
 }
 
-export const ClinicDashboardScreen = ({ appointments, updateAppointment }: ClinicDashboardScreenProps) => {
+export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointment }: ClinicDashboardScreenProps) => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'Home' | 'Appointment' | 'Profile'>('Home');
   const [activeView, setActiveView] = useState<'REQUESTS' | 'SCHEDULE'>('REQUESTS');
   const [approveTarget, setApproveTarget] = useState<Appointment | null>(null);
   const [approveForm, setApproveForm] = useState({ room: 'Consultation Room 1', note: '' });
@@ -195,9 +195,9 @@ export const ClinicDashboardScreen = ({ appointments, updateAppointment }: Clini
       <div className="absolute bottom-6 left-0 right-0 px-6 z-30">
         <nav className="bg-white absolute mx-5 bottom-0 left-0 right-0 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-full py-3.5 px-6 flex justify-between items-center border border-slate-100">
           {[
-            { name: 'Home', icon: Home },
-            { name: 'Appointment', icon: Calendar },
-            { name: 'Profile', icon: Users },
+            { name: 'Home', icon: Home, path: '/clinic/home' },
+            { name: 'Appointment', icon: Calendar, path: '/clinic/appointment' },
+            { name: 'Profile', icon: Users, path: '/clinic/profile' },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.name;
@@ -205,7 +205,7 @@ export const ClinicDashboardScreen = ({ appointments, updateAppointment }: Clini
               <button
                 key={tab.name}
                 type="button"
-                onClick={() => setActiveTab(tab.name as 'Home' | 'Appointment' | 'Profile')}
+                onClick={() => navigate(tab.path)}
                 className={`relative flex flex-col items-center gap-1 transition-all duration-300 p-2 rounded-xl ${
                   isActive ? 'text-teal-600' : 'text-slate-400 hover:text-slate-600'
                 }`}

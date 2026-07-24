@@ -33,10 +33,26 @@ export const AppRoutes = ({ currentUser, globalAppointments, updateAppointment, 
   return (
     <Routes>
       <Route path="/" element={<RoleSelectionScreen />} />
-      <Route
-        path="/clinic/dashboard"
-        element={<ClinicDashboardScreen appointments={globalAppointments} updateAppointment={updateAppointment} />}
-      />
+
+      <Route path="/clinic">
+        <Route index element={<Navigate to="/clinic/dashboard" replace />} />
+        <Route
+          path="dashboard"
+          element={<ClinicDashboardScreen activeTab="Home" appointments={globalAppointments} updateAppointment={updateAppointment} />}
+        />
+        <Route
+          path="home"
+          element={<ClinicDashboardScreen activeTab="Home" appointments={globalAppointments} updateAppointment={updateAppointment} />}
+        />
+        <Route
+          path="appointment"
+          element={<ClinicDashboardScreen activeTab="Appointment" appointments={globalAppointments} updateAppointment={updateAppointment} />}
+        />
+        <Route
+          path="profile"
+          element={<ClinicDashboardScreen activeTab="Profile" appointments={globalAppointments} updateAppointment={updateAppointment} />}
+        />
+      </Route>
 
       <Route
         path="/patient"

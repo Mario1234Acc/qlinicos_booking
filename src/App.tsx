@@ -42,7 +42,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen w-full bg-black flex flex-col items-center selection:bg-teal-200">
+      <div className="min-h-screen bg-gray-800 flex flex-col items-center selection:bg-teal-200">
         <AppRoutes
           currentUser={currentUser}
           globalAppointments={globalAppointments}
