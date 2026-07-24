@@ -1,0 +1,63 @@
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
+import type { TelegramUser } from '../components/common/Header';
+import { CLINICS } from '../constants/appData';
+import { RoleSelectionScreen } from '../pages/RoleSelectionScreen';
+import { ClinicDashboardScreen } from '../pages/clinic/ClinicDashboardScreen';
+import { AppointmentScreen } from '../pages/patient/AppointmentScreen';
+import { ClinicDetailScreen } from '../pages/patient/ClinicDetailScreen';
+import { HomeScreen } from '../pages/patient/HomeScreen';
+import { ProfileScreen } from '../pages/patient/ProfileScreen';
+import { RecordScreen } from '../pages/patient/RecordScreen';
+import type { Appointment } from '../types';
+import { PatientLayout } from '@/components/layout/PatientLayout';
+
+interface AppRoutesProps {
+  currentUser: TelegramUser | null;
+  globalAppointments: Appointment[];
+  updateAppointment: (id: number, updates: Partial<Appointment>) => void;
+  handleBookingConfirm: (details: Appointment) => void;
+}
+
+const PatientClinicDetailRoute = ({ handleBookingConfirm }: { handleBookingConfirm: (details: Appointment) => void }) => {
+  const { clinicId } = useParams();
+  const clinic = CLINICS.find((item) => item.id === Number(clinicId));
+
+  if (!clinic) {
+    return <Navigate to="/patient/home" replace />;
+  }
+
+  return <ClinicDetailScreen clinic={clinic} onBook={handleBookingConfirm} />;
+};
+
+export const AppRoutes = ({ currentUser, globalAppointments, updateAppointment, handleBookingConfirm }: AppRoutesProps) => {
+  return (
+    <Routes>
+      <Route path="/" element={<RoleSelectionScreen />} />
+      <Route
+        path="/clinic/dashboard"
+        element={<ClinicDashboardScreen appointments={globalAppointments} updateAppointment={updateAppointment} />}
+      />
+
+      <Route
+        path="/patient"
+        element={
+          <PatientLayout
+            currentUser={currentUser}
+            globalAppointments={globalAppointments}
+            updateAppointment={updateAppointment}
+            handleBookingConfirm={handleBookingConfirm}
+          />
+        }
+      >
+        <Route index element={<Navigate to="/patient/home" replace />} />
+        <Route path="home" element={<HomeScreen />} />
+        <Route path="clinic/:clinicId" element={<PatientClinicDetailRoute handleBookingConfirm={handleBookingConfirm} />} />
+        <Route path="appointment" element={<AppointmentScreen />} />
+        <Route path="record" element={<RecordScreen />} />
+        <Route path="profile" element={<ProfileScreen />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+};

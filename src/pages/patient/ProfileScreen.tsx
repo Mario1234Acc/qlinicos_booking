@@ -1,4 +1,6 @@
 import {UserCircle2, MessageCircle, Phone } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
 
 interface TelegramUser {
   id: number;
@@ -9,9 +11,8 @@ interface TelegramUser {
   phone_number?: string;
 }
 
-interface ProfileScreenProps {
-  user: TelegramUser | null;
-  onSwitchApp: () => void;
+interface PatientOutletContext {
+  currentUser: TelegramUser | null;
 }
 
 // Helper to safely get the user's display name
@@ -28,7 +29,9 @@ const getInitials = (user: TelegramUser | null) => {
   return (first + last).toUpperCase() || 'U';
 };
 
-export const ProfileScreen = ({ user, onSwitchApp }: ProfileScreenProps) => {
+export const ProfileScreen = () => {
+  const navigate = useNavigate();
+  const { currentUser: user } = useOutletContext<PatientOutletContext>();
   const displayName = getDisplayName(user);
   const initials = getInitials(user);
   const displayUsername = user?.username ? `@${user.username}` : 'Not linked';
@@ -84,7 +87,7 @@ export const ProfileScreen = ({ user, onSwitchApp }: ProfileScreenProps) => {
         })}
       </div>
 
-      <button onClick={onSwitchApp} className="w-full mb-4 flex items-center justify-center gap-2 p-4 rounded-2xl text-white bg-teal-500 font-bold hover:bg-teal-200 hover:text-teal-700 transition-colors active:scale-95 border border-teal-100/50">
+      <button onClick={() => navigate('/')} className="w-full mb-4 flex items-center justify-center gap-2 p-4 rounded-2xl text-white bg-teal-500 font-bold hover:bg-teal-200 hover:text-teal-700 transition-colors active:scale-95 border border-teal-100/50">
        Back
       </button>
     </main>

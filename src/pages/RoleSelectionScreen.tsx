@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { Check, ChevronRight, Building2, User } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useTypingText } from '../hooks/useTypingText';
 
-interface RoleSelectionScreenProps {
-  onSelectRole: (role: string) => void;
-}
-
-export const RoleSelectionScreen = ({ onSelectRole }: RoleSelectionScreenProps) => {
+export const RoleSelectionScreen = () => {
   const [selected, setSelected] = useState<string | null>(null);
+  const navigate = useNavigate();
   const { text, showCursor } = useTypingText('Welcome to QlinicOS');
   const welcomePart = text.length > 11 ? text.slice(0, 11) : text;
   const brandPart = text.length > 11 ? text.slice(11) : '';
@@ -88,7 +86,14 @@ export const RoleSelectionScreen = ({ onSelectRole }: RoleSelectionScreenProps) 
       <div className={`mt-auto pt-8 pb-4 relative z-10 transition-all duration-1000 transform ${text.length >= 'Welcome to QlinicOS'.length ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <button
           disabled={!selected}
-          onClick={() => selected && onSelectRole(selected)}
+          onClick={() => {
+            if (!selected) return;
+            if (selected === 'CLINIC') {
+              navigate('/clinic/dashboard');
+              return;
+            }
+            navigate('/patient/home');
+          }}
           className={`w-full py-4 rounded-full font-bold text-lg transition-all duration-500 flex items-center justify-center gap-2 ${
             selected
               ? 'bg-teal-600 text-white shadow-[0_8px_30px_rgba(13,148,136,0.3)] active:scale-95 transform translate-y-0'

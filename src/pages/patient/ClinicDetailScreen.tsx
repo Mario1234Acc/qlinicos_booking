@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, Calendar, Check, CheckCircle2, ChevronRight, Clock, User } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 // shadcn/ui imports
 import { Button } from "@/components/ui/button";
@@ -16,11 +17,11 @@ import type { Clinic, Doctor } from '../../types';
 
 interface ClinicDetailScreenProps {
   clinic: Clinic;
-  onBack: () => void;
   onBook: (details: any) => void;
 }
 
-export const ClinicDetailScreen = ({ clinic, onBack, onBook }: ClinicDetailScreenProps) => {
+export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) => {
+  const navigate = useNavigate();
   const [selectedService, setSelectedService] = useState(SERVICES[0]);
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor>(DOCTORS[0]);
   const [date, setDate] = useState('');
@@ -47,7 +48,7 @@ export const ClinicDetailScreen = ({ clinic, onBack, onBook }: ClinicDetailScree
 
   return (
     <div className="flex flex-col h-full animate-slide-in-right bg-zinc-50 z-30 absolute inset-0">
-      <Header onBack={onBack} title="Book Appointment" />
+      <Header onBack={() => navigate('/patient/home')} title="Book Appointment" />
 
       <main className="flex-grow overflow-y-auto px-6 pb-32 pt-2">
         <div className="w-full h-40 rounded-[32px] mb-8 flex flex-col justify-end p-6 text-white shadow-lg relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: `url(${clinic.image})` }}>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Building2, ChevronDown, Filter, MapPin, Search, Stethoscope } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,13 +11,9 @@ import {
 
 import { CLINICS } from '../../constants/appData';
 import { SpecialtyBadges } from '../../components/common/SpecialtyBadges';
-import type { Clinic } from '../../types';
 
-interface HomeScreenProps {
-  onSelectClinic: (clinic: Clinic) => void;
-}
-
-export const HomeScreen = ({ onSelectClinic }: HomeScreenProps) => {
+export const HomeScreen = () => {
+  const navigate = useNavigate();
   const [isMapView, setIsMapView] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [filterProvince, setFilterProvince] = useState('All');
@@ -71,7 +68,7 @@ export const HomeScreen = ({ onSelectClinic }: HomeScreenProps) => {
           {filteredClinics.length > 0 ? filteredClinics.map((clinic) => (
             <div
               key={clinic.id}
-              onClick={() => onSelectClinic(clinic)}
+              onClick={() => navigate(`/patient/clinic/${clinic.id}`)}
               className="group rounded-3xl bg-white border border-zinc-100 overflow-hidden shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all cursor-pointer active:scale-[0.98]"
             >
               <div className="h-32 w-full relative bg-cover bg-center" style={{ backgroundImage: `url(${clinic.image})` }}>

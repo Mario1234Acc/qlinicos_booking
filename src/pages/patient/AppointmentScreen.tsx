@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AlertCircle, Calendar, DoorOpen, MessageSquare, Phone } from 'lucide-react';
+import { useOutletContext } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,11 +12,12 @@ import {
 import type { Appointment } from '../../types';
 import { getAppointmentStatusDisplay, getAppointmentStatusMessage } from '../../utils/appointment';
 
-interface AppointmentScreenProps {
-  appointments: Appointment[];
+interface PatientOutletContext {
+  globalAppointments: Appointment[];
 }
 
-export const AppointmentScreen = ({ appointments }: AppointmentScreenProps) => {
+export const AppointmentScreen = () => {
+  const { globalAppointments: appointments } = useOutletContext<PatientOutletContext>();
   const [selectedApt, setSelectedApt] = useState<Appointment | null>(null);
 
   return (

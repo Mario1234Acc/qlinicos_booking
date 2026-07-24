@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AlertOctagon, Bell, Calendar, CheckCircle2, ChevronDown, DoorOpen, Home, LogOut, Users } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -17,10 +18,10 @@ import { ClinicAppointment } from './ClinicAppointment';
 interface ClinicDashboardScreenProps {
   appointments: Appointment[];
   updateAppointment: (id: number, updates: Partial<Appointment>) => void;
-  onSwitchApp: () => void;
 }
 
-export const ClinicDashboardScreen = ({ appointments, updateAppointment, onSwitchApp }: ClinicDashboardScreenProps) => {
+export const ClinicDashboardScreen = ({ appointments, updateAppointment }: ClinicDashboardScreenProps) => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'Home' | 'Appointment' | 'Profile'>('Home');
   const [activeView, setActiveView] = useState<'REQUESTS' | 'SCHEDULE'>('REQUESTS');
   const [approveTarget, setApproveTarget] = useState<Appointment | null>(null);
@@ -122,7 +123,7 @@ export const ClinicDashboardScreen = ({ appointments, updateAppointment, onSwitc
             </div>
           </div>
           <button
-            onClick={onSwitchApp}
+            onClick={() => navigate('/')}
             className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white backdrop-blur-md border border-white/10 hover:bg-white/20 active:scale-95 transition-all"
           >
             <LogOut size={18} />
