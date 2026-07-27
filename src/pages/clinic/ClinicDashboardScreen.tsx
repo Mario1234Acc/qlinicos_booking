@@ -14,6 +14,7 @@ import { ClinicHome } from './ClinicHome';
 import { ClinicProfile } from './ClinicProfile';
 import type { Appointment, Clinic, Doctor } from '../../types';
 import { ClinicAppointment } from './ClinicAppointment';
+import { ExitConfirmDialog } from '../../components/common/ExitConfirmDialog';
 
 interface ClinicDashboardScreenProps {
   activeTab: 'Home' | 'Appointment' | 'Profile';
@@ -35,6 +36,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
   const [newService, setNewService] = useState('');
   const [editingDoctor, setEditingDoctor] = useState<Doctor | null>(null);
   const [doctorForm, setDoctorForm] = useState({ name: '', specialty: '', exp: '' });
+  const [isExitDialogOpen, setIsExitDialogOpen] = useState(false);
 
   const myClinicAppointments = appointments.filter((appointment) => appointment.clinic.name === CLINICS[0].name);
   const pendingRequests = myClinicAppointments.filter((appointment) => appointment.status === 'Pending');
@@ -123,7 +125,9 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
             </div>
           </div>
           <button
-            onClick={() => navigate('/')}
+            type="button"
+            aria-label="Sign out"
+            onClick={() => setIsExitDialogOpen(true)}
             className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white backdrop-blur-md border border-white/10 hover:bg-white/20 active:scale-95 transition-all"
           >
             <LogOut size={18} />
@@ -356,6 +360,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
           )}
         </DialogContent>
       </Dialog>
+      <ExitConfirmDialog open={isExitDialogOpen} onOpenChange={setIsExitDialogOpen} onConfirm={() => navigate('/')} />
     </div>
   );
 };

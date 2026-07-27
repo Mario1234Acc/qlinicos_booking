@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import {UserCircle2, MessageCircle, Phone } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useOutletContext } from 'react-router-dom';
+import { ExitConfirmDialog } from '../../components/common/ExitConfirmDialog';
 
 interface TelegramUser {
   id: number;
@@ -31,6 +33,7 @@ const getInitials = (user: TelegramUser | null) => {
 
 export const ProfileScreen = () => {
   const navigate = useNavigate();
+  const [isExitDialogOpen, setIsExitDialogOpen] = useState(false);
   const { currentUser: user } = useOutletContext<PatientOutletContext>();
   const displayName = getDisplayName(user);
   const initials = getInitials(user);
@@ -87,9 +90,10 @@ export const ProfileScreen = () => {
         })}
       </div>
 
-      <button onClick={() => navigate('/')} className="w-full mb-4 flex items-center justify-center gap-2 p-4 rounded-2xl text-white bg-primary font-bold hover:bg-teal-200 hover:text-teal-700 transition-colors active:scale-95 border border-teal-100/50">
+      <button type="button" onClick={() => setIsExitDialogOpen(true)} className="w-full mb-4 flex items-center justify-center gap-2 p-4 rounded-2xl text-white bg-primary font-bold hover:bg-teal-200 hover:text-teal-700 transition-colors active:scale-95 border border-teal-100/50">
        Back
       </button>
+      <ExitConfirmDialog open={isExitDialogOpen} onOpenChange={setIsExitDialogOpen} onConfirm={() => navigate('/')} />
     </main>
   );
 };
