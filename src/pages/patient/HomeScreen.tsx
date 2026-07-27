@@ -146,7 +146,7 @@ export const HomeScreen = () => {
             </Button>
             <Button
               onClick={() => setIsFilterOpen(false)}
-              className="flex-[2] h-14 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold shadow-[0_8px_20px_rgba(13,148,136,0.25)]"
+              className="flex-[2] h-14 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold shadow-[0_8px_20px_rgba(2,28,55,0.25)]"
             >
               Apply Filters
             </Button>

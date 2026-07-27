@@ -132,7 +132,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
         <button
           onClick={handleProceed}
           type="button"
-          className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-full shadow-[0_8px_20px_rgba(13,148,136,0.3)] transition-all active:scale-95 flex items-center justify-center gap-2 text-lg"
+          className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-full shadow-[0_8px_20px_rgba(2,28,55,0.3)] transition-all active:scale-95 flex items-center justify-center gap-2 text-lg"
         >
           Proceed <ChevronRight size={20} />
         </button>

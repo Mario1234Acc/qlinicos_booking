@@ -1,3 +1,4 @@
+import { Building2, User } from 'lucide-react';
 import type { Appointment, Clinic, Doctor, MedicalRecord, UserInfo } from '../types';
 
 export const USER: UserInfo = {
@@ -141,3 +142,8 @@ export const DEFAULT_APPOINTMENTS: Appointment[] = [
     status: 'Call Hospital',
   },
 ];
+
+  export const roles = [
+    { id: 'PATIENT', title: 'Patient Portal', desc: 'Book and manage appointments', icon: User },
+    { id: 'CLINIC', title: 'Facility Admin', desc: 'Manage your clinic schedule', icon: Building2 },
+  ];

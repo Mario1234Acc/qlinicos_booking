@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Check, ChevronRight, Building2, User } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTypingText } from '../hooks/useTypingText';
+import { roles } from '@/constants/appData';
 
 export const RoleSelectionScreen = () => {
   const [selected, setSelected] = useState<string | null>(null);
@@ -9,11 +10,6 @@ export const RoleSelectionScreen = () => {
   const { text, showCursor } = useTypingText('Welcome to QlinicOS');
   const welcomePart = text.length > 11 ? text.slice(0, 11) : text;
   const brandPart = text.length > 11 ? text.slice(11) : '';
-
-  const roles = [
-    { id: 'PATIENT', title: 'Patient Portal', desc: 'Book and manage appointments', icon: User },
-    { id: 'CLINIC', title: 'Facility Admin', desc: 'Manage your clinic schedule', icon: Building2 },
-  ];
 
   return (
     <div className="min-h-full bg-white flex flex-col font-sans px-6 py-8 relative overflow-hidden">
@@ -25,7 +21,7 @@ export const RoleSelectionScreen = () => {
           {welcomePart}
           <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-emerald-400">{brandPart}</span>
-          <span className={`inline-block w-1.5 h-8 ml-1.5 bg-teal-500 align-middle ${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100 rounded-full`}></span>
+          <span className={`inline-block w-1.5 h-8 ml-1.5 bg-primary align-middle ${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100 rounded-full`}></span>
         </h1>
         <p className={`text-sm text-zinc-500 mt-4 transition-all duration-1000 transform ${text.length >= 'Welcome to QlinicOS'.length ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
           Please select your designated role to initialize your secure session.
@@ -44,7 +40,7 @@ export const RoleSelectionScreen = () => {
               className={`relative p-5 rounded-[28px] cursor-pointer transition-all duration-500 group overflow-hidden ${
                 isSelected
                   ? 'bg-white text-teal-500 shadow-2xl shadow-teal-900/20 transform scale-[1.02] border border-teal-500'
-                  : 'bg-white text-zinc-900 border border-zinc-100 shadow-sm hover:shadow-md hover:border-teal-100'
+                  : 'bg-white text-primary border border-zinc-100 shadow-sm hover:shadow-md hover:border-teal-100'
               }`}
               style={{
                 opacity: text.length > 5 ? 1 : 0,
@@ -59,20 +55,20 @@ export const RoleSelectionScreen = () => {
                 <div className="flex items-center gap-4">
                   <div className={`w-14 h-14 rounded-[20px] flex items-center justify-center transition-all duration-500 ${
                     isSelected
-                      ? 'bg-teal-500 text-white shadow-inner'
+                      ? 'bg-primary text-white shadow-inner'
                       : 'bg-zinc-50 text-zinc-400 group-hover:bg-teal-50 group-hover:text-teal-600'
                   }`}>
                     <Icon size={24} strokeWidth={2} />
                   </div>
                   <div>
-                    <h3 className={`font-bold text-lg mb-0.5 ${isSelected ? 'text-teal-500' : 'text-zinc-900'}`}>{role.title}</h3>
+                    <h3 className={`font-bold text-lg mb-0.5 ${isSelected ? 'text-primary' : 'text-primary'}`}>{role.title}</h3>
                     <p className={`text-xs font-medium ${isSelected ? 'text-zinc-400' : 'text-zinc-500'}`}>{role.desc}</p>
                   </div>
                 </div>
 
                 <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-500 ${
                   isSelected
-                    ? 'bg-teal-500 text-white scale-100 shadow-sm'
+                    ? 'bg-primary text-white scale-100 shadow-sm'
                     : 'bg-transparent border-2 border-zinc-200 text-transparent scale-90 group-hover:border-teal-200'
                 }`}>
                   <Check size={14} strokeWidth={3} />
@@ -96,7 +92,7 @@ export const RoleSelectionScreen = () => {
           }}
           className={`w-full py-4 rounded-full font-bold text-lg transition-all duration-500 flex items-center justify-center gap-2 ${
             selected
-              ? 'bg-teal-600 text-white shadow-[0_8px_30px_rgba(13,148,136,0.3)] active:scale-95 transform translate-y-0'
+              ? 'bg-primary text-white shadow-[0_8px_30px_rgba(2,28,55,0.3)] active:scale-95 transform translate-y-0'
               : 'bg-zinc-200 text-zinc-400 cursor-not-allowed transform translate-y-2'
           }`}
         >
