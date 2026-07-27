@@ -111,7 +111,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
 
   return (
     <div className="h-full relative bg-slate-50 flex flex-col font-sans">
-      <header className="bg-teal-500 mb-3 pt-10 pb-24 px-6 rounded-b-[40px] relative shadow-lg overflow-hidden">
+      <header className="bg-primary mb-3 pt-10 pb-24 px-6 rounded-b-[40px] relative shadow-lg overflow-hidden">
         <div className="absolute -top-10 -right-10 w-48 h-48 bg-teal-500/20 blur-3xl rounded-full"></div>
         <div className="absolute top-10 -left-10 w-32 h-32 bg-blue-500/10 blur-2xl rounded-full"></div>
 

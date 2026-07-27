@@ -65,7 +65,7 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
         </div>
       ) : (
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-lg shadow-sm border-2 border-white">
+          <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg shadow-sm border-2 border-white">
             {initials}
           </div>
           <div>

@@ -51,7 +51,7 @@ export const ProfileScreen = () => {
             className="w-20 h-20 rounded-full object-cover mb-4 border-4 border-white shadow-md"
           />
         ) : (
-          <div className="w-20 h-20 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-2xl mb-4 border-4 border-white shadow-md">
+          <div className="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center font-bold text-2xl mb-4 border-4 border-white shadow-md">
             {initials}
           </div>
         )}
@@ -62,7 +62,7 @@ export const ProfileScreen = () => {
         </p>
       </div>
 
-      <h3 className="font-bold text-sm text-zinc-900 mb-3 px-2 uppercase tracking-wider text-zinc-400">
+      <h3 className="font-bold text-sm text-zinc-900 mb-3 px-2 uppercase tracking-wider">
         Personal Info
       </h3>
       
@@ -87,7 +87,7 @@ export const ProfileScreen = () => {
         })}
       </div>
 
-      <button onClick={() => navigate('/')} className="w-full mb-4 flex items-center justify-center gap-2 p-4 rounded-2xl text-white bg-teal-500 font-bold hover:bg-teal-200 hover:text-teal-700 transition-colors active:scale-95 border border-teal-100/50">
+      <button onClick={() => navigate('/')} className="w-full mb-4 flex items-center justify-center gap-2 p-4 rounded-2xl text-white bg-primary font-bold hover:bg-teal-200 hover:text-teal-700 transition-colors active:scale-95 border border-teal-100/50">
        Back
       </button>
     </main>
