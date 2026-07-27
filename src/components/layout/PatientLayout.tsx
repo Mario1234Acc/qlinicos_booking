@@ -14,6 +14,7 @@ interface PatientLayoutProps {
 export const PatientLayout = ({ currentUser, globalAppointments, updateAppointment, handleBookingConfirm }: PatientLayoutProps) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const isDetailScreen = /^\/patient\/(clinic\/\d+|record\/\d+)$/.test(location.pathname);
 
   const tabs = [
     { name: 'Home', path: '/patient/home', icon: Home },
@@ -25,7 +26,7 @@ export const PatientLayout = ({ currentUser, globalAppointments, updateAppointme
   return (
     <div className="w-full h-full flex flex-col items-center font-sans selection:bg-teal-200">
       <div className="w-full h-full bg-zinc-50 flex flex-col relative overflow-hidden">
-        <Header user={currentUser} />
+        {!isDetailScreen && <Header user={currentUser} />}
 
         <div className="overflow-y-auto flex-grow flex flex-col h-full relative pb-28">
           <Outlet

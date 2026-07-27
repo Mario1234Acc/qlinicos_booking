@@ -8,8 +8,10 @@ import { ClinicDetailScreen } from '../pages/patient/ClinicDetailScreen';
 import { HomeScreen } from '../pages/patient/HomeScreen';
 import { ProfileScreen } from '../pages/patient/ProfileScreen';
 import { RecordScreen } from '../pages/patient/RecordScreen';
+import { MedicalHistoryDetailScreen } from '../pages/patient/MedicalHistoryDetailScreen';
 import type { Appointment } from '../types';
 import { PatientLayout } from '@/components/layout/PatientLayout';
+import PatientMedicalHistory from '@/pages/clinic/PatientMedicalHistory';
 
 interface AppRoutesProps {
   currentUser: TelegramUser | null;
@@ -52,6 +54,7 @@ export const AppRoutes = ({ currentUser, globalAppointments, updateAppointment, 
           path="profile"
           element={<ClinicDashboardScreen activeTab="Profile" appointments={globalAppointments} updateAppointment={updateAppointment} />}
         />
+        <Route path="patient-medical-history/:appointmentId" element={<PatientMedicalHistory />} />
       </Route>
 
       <Route
@@ -70,6 +73,7 @@ export const AppRoutes = ({ currentUser, globalAppointments, updateAppointment, 
         <Route path="clinic/:clinicId" element={<PatientClinicDetailRoute handleBookingConfirm={handleBookingConfirm} />} />
         <Route path="appointment" element={<AppointmentScreen />} />
         <Route path="record" element={<RecordScreen />} />
+        <Route path="record/:recordId" element={<MedicalHistoryDetailScreen />} />
         <Route path="profile" element={<ProfileScreen />} />
       </Route>
 

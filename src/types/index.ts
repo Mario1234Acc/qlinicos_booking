@@ -1,3 +1,5 @@
+import type { FileText } from "lucide-react";
+
 export interface UserInfo {
   initials: string;
   name: string;
@@ -51,4 +53,16 @@ export interface Appointment {
   room?: string;
   clinicNote?: string;
   cancelReason?: string;
+}
+
+export type DetailSection = {
+  title: string;
+  icon: typeof FileText;
+  content: string | string[];
+};
+
+export interface ClinicHomeProps {
+  clinicInfo: Clinic;
+  appointments: Appointment[];
+  onPatientClick: (appointment: Appointment) => void;
 }

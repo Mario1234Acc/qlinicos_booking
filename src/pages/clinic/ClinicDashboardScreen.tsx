@@ -138,29 +138,29 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
       {activeTab !== 'Profile' && (
         <div className="px-6 -mt-12 relative z-10 mb-6">
           <div className="flex gap-4">
-            <div className="flex-1 bg-white rounded-[24px] p-4 shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden group">
+            <button type="button" onClick={() => navigate('/clinic/appointment')} className="flex-1 text-left bg-white rounded-[24px] p-4 shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden group hover:border-teal-200 transition-colors active:scale-[0.98]">
               <div className="absolute -right-4 -top-4 w-16 h-16 bg-amber-50 rounded-full z-0 transition-transform group-hover:scale-110"></div>
               <div className="relative z-10 flex justify-between items-start mb-1">
                 <div className="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center"><Bell size={16} /></div>
                 <span className="text-2xl font-black text-slate-800">{pendingRequests.length}</span>
               </div>
               <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider relative z-10 mt-1">Pending Req.</p>
-            </div>
-            <div className="flex-1 bg-white rounded-[24px] p-4 shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden group">
+            </button>
+            <button type="button" onClick={() => navigate('/clinic/appointment')} className="flex-1 text-left bg-white rounded-[24px] p-4 shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden group hover:border-teal-200 transition-colors active:scale-[0.98]">
               <div className="absolute -right-4 -top-4 w-16 h-16 bg-teal-50 rounded-full z-0 transition-transform group-hover:scale-110"></div>
               <div className="relative z-10 flex justify-between items-start mb-1">
                 <div className="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center"><Users size={16} /></div>
                 <span className="text-2xl font-black text-slate-800">{fullSchedule.length}</span>
               </div>
               <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider relative z-10 mt-1">Total Appts</p>
-            </div>
+            </button>
           </div>
         </div>
       )}
 
       <main className="flex-grow overflow-y-auto animate-fade-in pb-28">
         {activeTab === 'Home' && (
-          <ClinicHome clinicInfo={clinicInfo} />
+          <ClinicHome clinicInfo={clinicInfo} appointments={myClinicAppointments} />
         )}
 
         {activeTab === 'Appointment' && (

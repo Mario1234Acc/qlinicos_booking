@@ -48,7 +48,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
   };
 
   return (
-    <div className="flex flex-col h-full animate-slide-in-right bg-zinc-50 z-30 absolute inset-0">
+    <div className="flex flex-col animate-slide-in-right bg-zinc-50 z-30 absolute inset-0">
       <Header onBack={() => navigate('/patient/home')} title="Book Appointment" />
 
       <main className="flex-grow overflow-y-auto px-6 pb-32 pt-2">
@@ -70,9 +70,8 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
                 key={service}
                 type="button"
                 onClick={() => setSelectedService(service)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 active:scale-95 ${
-                  selectedService === service ? 'bg-teal-600 text-white shadow-md' : 'bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-300 shadow-sm'
-                }`}
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 active:scale-95 ${selectedService === service ? 'bg-teal-600 text-white shadow-md' : 'bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-300 shadow-sm'
+                  }`}
               >
                 {service}
               </button>
@@ -126,9 +125,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
             className="w-full h-24 p-4 rounded-2xl bg-white border border-zinc-200 outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm resize-none shadow-sm"
           />
         </section>
-      </main>
 
-      <div className="absolute bottom-0 w-full p-6 bg-gradient-to-t from-zinc-50 via-zinc-50 to-transparent pt-12">
         <button
           onClick={handleProceed}
           type="button"
@@ -136,7 +133,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
         >
           Proceed <ChevronRight size={20} />
         </button>
-      </div>
+      </main>
 
       {/* shadcn Dialog Component */}
       <Dialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
@@ -144,7 +141,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-zinc-900">Review Booking</DialogTitle>
           </DialogHeader>
-          
+
           <div className="space-y-4 animate-fade-in mt-2">
             <div className="w-full bg-white border border-zinc-100 rounded-2xl p-5 space-y-4 shadow-sm">
               <div className="flex flex-col border-b border-zinc-100 pb-3">
@@ -172,17 +169,17 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
                 </div>
               )}
             </div>
-            
+
             <div className="flex gap-3 pt-2">
-              <Button 
-                variant="outline" 
-                onClick={() => setShowConfirmModal(false)} 
+              <Button
+                variant="outline"
+                onClick={() => setShowConfirmModal(false)}
                 className="flex-1 h-12 rounded-xl border-zinc-200 text-zinc-700 font-bold hover:bg-zinc-100"
               >
                 Edit
               </Button>
-              <Button 
-                onClick={handleConfirm} 
+              <Button
+                onClick={handleConfirm}
                 className="flex-[2] h-12 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <CheckCircle2 size={18} /> Confirm

@@ -1,5 +1,5 @@
-import { Building2, User } from 'lucide-react';
-import type { Appointment, Clinic, Doctor, MedicalRecord, UserInfo } from '../types';
+import { Building2, ClipboardList, User, FileText, HeartPulse, Microscope, Pill, Stethoscope, TestTube2 } from 'lucide-react';
+import type { Appointment, Clinic, DetailSection, Doctor, MedicalRecord, UserInfo } from '../types';
 
 export const USER: UserInfo = {
   initials: 'DU',
@@ -83,6 +83,73 @@ export const INITIAL_RECORDS: MedicalRecord[] = [
 ];
 
 export const DEFAULT_APPOINTMENTS: Appointment[] = [
+  // Today's OPD patient list for the clinic home dashboard.
+  {
+    id: 107,
+    clinic: CLINICS[0],
+    patientName: 'Srey Neang',
+    service: 'General Checkup',
+    doctor: DOCTORS[0],
+    date: 'Jul 27, 2026',
+    time: '08:30 AM',
+    status: 'Approved',
+    room: 'Consultation Room 1',
+  },
+  {
+    id: 108,
+    clinic: CLINICS[0],
+    patientName: 'Vannak Lim',
+    service: 'Cardiology',
+    doctor: DOCTORS[1],
+    date: 'Jul 27, 2026',
+    time: '09:15 AM',
+    status: 'Approved',
+    room: 'Consultation Room 2',
+  },
+  {
+    id: 109,
+    clinic: CLINICS[0],
+    patientName: 'Sophea Chan',
+    service: 'Pediatrics',
+    doctor: DOCTORS[2],
+    date: 'Jul 27, 2026',
+    time: '10:00 AM',
+    status: 'Approved',
+    room: 'Consultation Room 1',
+  },
+  {
+    id: 110,
+    clinic: CLINICS[0],
+    patientName: 'Dara Sok',
+    service: 'Dental',
+    doctor: DOCTORS[0],
+    date: 'Jul 27, 2026',
+    time: '11:30 AM',
+    status: 'Approved',
+    room: 'Treatment Room A',
+  },
+  {
+    id: 111,
+    clinic: CLINICS[0],
+    patientName: 'Malis Heng',
+    service: 'Lab Test',
+    doctor: DOCTORS[1],
+    date: 'Jul 27, 2026',
+    time: '01:30 PM',
+    status: 'Approved',
+    room: 'Lab / Bloodwork',
+  },
+  {
+    id: 112,
+    clinic: CLINICS[0],
+    patientName: 'Rithy Keo',
+    service: 'Eye Care',
+    doctor: DOCTORS[2],
+    date: 'Jul 27, 2026',
+    time: '03:00 PM',
+    status: 'Approved',
+    room: 'Consultation Room 2',
+  },
   {
     id: 101,
     clinic: CLINICS[0],
@@ -146,4 +213,14 @@ export const DEFAULT_APPOINTMENTS: Appointment[] = [
   export const roles = [
     { id: 'PATIENT', title: 'Patient Portal', desc: 'Book and manage appointments', icon: User },
     { id: 'CLINIC', title: 'Facility Admin', desc: 'Manage your clinic schedule', icon: Building2 },
+  ];
+
+  export const getDetailSections = (record: (typeof INITIAL_RECORDS)[number]): DetailSection[] => [
+    { title: 'Clinical Notes', icon: ClipboardList, content: `Visit at ${record.clinic} on ${record.date}. Status: ${record.status}. ${record.soap.subjective}` },
+    { title: 'Diagnosis', icon: Stethoscope, content: record.soap.assessment },
+    { title: 'Vital Signs', icon: HeartPulse, content: record.id === 1 ? ['Blood pressure: 120/80 mmHg', 'Temperature: 37.2°C', 'Heart rate: 72 bpm'] : ['Vital signs were stable at the time of examination.'] },
+    { title: 'Physical Examinations', icon: TestTube2, content: record.soap.objective },
+    { title: 'Lab Results', icon: Microscope, content: record.id === 1 ? ['No laboratory tests required for this visit.'] : ['Visual acuity: Right eye 20/40', 'Visual acuity: Left eye 20/20', 'Intraocular pressure: OD 15, OS 14'] },
+    { title: 'Medications', icon: Pill, content: record.id === 1 ? ['Ibuprofen 400 mg — take as needed for pain.'] : ['No medication prescribed. Corrective lenses recommended.'] },
+    { title: 'SOAP', icon: FileText, content: [`Subjective: ${record.soap.subjective}`, `Objective: ${record.soap.objective}`, `Assessment: ${record.soap.assessment}`, `Plan: ${record.soap.plan}`] },
   ];
