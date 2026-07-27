@@ -59,6 +59,20 @@ body {
   min-height: 100vh;
 }
 
+.telegram-mini-app {
+  width: min(100%, 430px);
+  height: 100dvh;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 32px rgb(0 0 0 / 20%);
+}
+
+@media (max-width: 430px) {
+  .telegram-mini-app {
+    box-shadow: none;
+  }
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Geist Variable', sans-serif;

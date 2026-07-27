@@ -16,7 +16,7 @@ export const RoleSelectionScreen = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white flex flex-col font-sans px-6 py-8 relative overflow-hidden">
+    <div className="min-h-full bg-white flex flex-col font-sans px-6 py-8 relative overflow-hidden">
       <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[40%] bg-teal-400/20 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '4s' }}></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[50%] bg-emerald-400/15 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '5s', animationDelay: '1s' }}></div>
 

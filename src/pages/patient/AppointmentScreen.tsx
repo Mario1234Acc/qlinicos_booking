@@ -22,7 +22,7 @@ export const AppointmentScreen = () => {
 
   return (
     <main className="px-6 animate-fade-in pb-32 h-full">
-      <h2 className="text-xl font-bold text-zinc-900 tracking-tight mb-6">Schedule Planner</h2>
+      <h2 className="text-xl font-bold text-zinc-900 tracking-tight mb-6 mt-2">Schedule Planner</h2>
 
       {appointments.length === 0 ? (
         <div className="flex flex-col items-center justify-center h-[50vh] text-zinc-400 space-y-4">

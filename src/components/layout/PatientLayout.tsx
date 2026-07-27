@@ -23,8 +23,8 @@ export const PatientLayout = ({ currentUser, globalAppointments, updateAppointme
   ];
 
   return (
-    <div className="max-h-screen flex flex-col items-center font-sans selection:bg-teal-200">
-      <div className="w-full bg-zinc-50 min-h-screen shadow-2xl flex flex-col relative overflow-hidden">
+    <div className="w-full h-full flex flex-col items-center font-sans selection:bg-teal-200">
+      <div className="w-full h-full bg-zinc-50 flex flex-col relative overflow-hidden">
         <Header user={currentUser} />
 
         <div className="overflow-y-auto flex-grow flex flex-col h-full relative pb-28">

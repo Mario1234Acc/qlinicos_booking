@@ -42,13 +42,15 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-800 flex flex-col items-center selection:bg-teal-200">
-        <AppRoutes
-          currentUser={currentUser}
-          globalAppointments={globalAppointments}
-          updateAppointment={updateAppointment}
-          handleBookingConfirm={handleBookingConfirm}
-        />
+      <div className="min-h-[100dvh] bg-gray-800 flex justify-center selection:bg-teal-200">
+        <div className="telegram-mini-app">
+          <AppRoutes
+            currentUser={currentUser}
+            globalAppointments={globalAppointments}
+            updateAppointment={updateAppointment}
+            handleBookingConfirm={handleBookingConfirm}
+          />
+        </div>
 
         <style
           dangerouslySetInnerHTML={{
