@@ -3,6 +3,7 @@ import { Plus, Pencil, Trash2, MapPin, ChevronDown } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { Clinic, Doctor } from '../../types';
+import { ClinicSettingsCard } from '../../components/cards/clinic/ClinicSettingsCard';
 
 const PROVINCES = ['Phnom Penh', 'Siem Reap', 'Battambang', 'Kampot', 'Sihanoukville', 'Kandal'];
 interface ClinicProfileProps {
@@ -84,7 +85,7 @@ export const ClinicProfile = ({
 
             </div>
 
-            <div className="bg-white rounded-[32px] p-6 border border-slate-100 shadow-sm">
+            <ClinicSettingsCard>
 
                 <div className="grid gap-4">
                     <label className="block text-sm font-semibold text-slate-700">Clinic Name</label>
@@ -129,9 +130,9 @@ export const ClinicProfile = ({
                         className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
                     />
                 </div>
-            </div>
+            </ClinicSettingsCard>
 
-            <div className="bg-white rounded-[32px] p-6 border border-slate-100 shadow-sm">
+            <ClinicSettingsCard>
                 <div className="flex items-center justify-between gap-4 mb-5">
                     <div>
                         <p className="text-xs uppercase tracking-[0.24em] text-slate-400 font-bold mb-2">Services</p>
@@ -178,9 +179,9 @@ export const ClinicProfile = ({
                         </div>
                     </DialogContent>
                 </Dialog>
-            </div>
+            </ClinicSettingsCard>
 
-            <div className="bg-white rounded-[32px] p-6 border border-slate-100 shadow-sm">
+            <ClinicSettingsCard>
                 <div className="flex items-center justify-between gap-4 mb-5">
                     <div>
                         <p className="text-xs uppercase tracking-[0.24em] text-slate-400 font-bold mb-2">Doctors</p>
@@ -211,7 +212,7 @@ export const ClinicProfile = ({
                 </div>
 
                 {/* Doctor add/edit handled by modal */}
-            </div>
+            </ClinicSettingsCard>
 
             {/* Confirm remove doctor dialog */}
             <Dialog open={!!doctorToRemove} onOpenChange={(open) => !open && setDoctorToRemove(null)}>

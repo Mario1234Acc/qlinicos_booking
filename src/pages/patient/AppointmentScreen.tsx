@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AlertCircle, Calendar, DoorOpen, MessageSquare, Phone } from 'lucide-react';
+import { useOutletContext } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,17 +11,19 @@ import {
 
 import type { Appointment } from '../../types';
 import { getAppointmentStatusDisplay, getAppointmentStatusMessage } from '../../utils/appointment';
+import { AppointmentCard } from '../../components/cards/patient/AppointmentCard';
 
-interface AppointmentScreenProps {
-  appointments: Appointment[];
+interface PatientOutletContext {
+  globalAppointments: Appointment[];
 }
 
-export const AppointmentScreen = ({ appointments }: AppointmentScreenProps) => {
+export const AppointmentScreen = () => {
+  const { globalAppointments: appointments } = useOutletContext<PatientOutletContext>();
   const [selectedApt, setSelectedApt] = useState<Appointment | null>(null);
 
   return (
-    <main className="px-6 animate-fade-in pb-32 h-full">
-      <h2 className="text-xl font-bold text-zinc-900 tracking-tight mb-6">Schedule Planner</h2>
+    <main className="px-6 animate-fade-in pb-24">
+      <h2 className="text-xl font-bold text-zinc-900 tracking-tight mb-6 mt-2">Schedule Planner</h2>
 
       {appointments.length === 0 ? (
         <div className="flex flex-col items-center justify-center h-[50vh] text-zinc-400 space-y-4">
@@ -31,31 +34,9 @@ export const AppointmentScreen = ({ appointments }: AppointmentScreenProps) => {
         </div>
       ) : (
         <div className="space-y-4">
-          {appointments.map((apt) => {
-            const statusCfg = getAppointmentStatusDisplay(apt.status || 'Approved');
-            const StatusIcon = statusCfg.icon;
-
-            return (
-              <div key={apt.id || `${apt.date}${apt.time}`} className="p-5 rounded-[24px] bg-white shadow-sm border border-zinc-100 relative overflow-hidden group">
-                <div className="flex justify-between items-start mb-3 relative z-10">
-                  <div>
-                    <h3 className="font-bold text-zinc-900 text-lg leading-tight mb-1">{apt.clinic.name}</h3>
-                    <p className="text-zinc-500 text-xs font-medium">{apt.service} • {apt.date} at {apt.time}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between mt-4 pt-3 border-t border-zinc-50 relative z-10">
-                  <div className="text-sm font-medium text-zinc-700">Dr. {apt.doctor.name}</div>
-                  <button
-                    onClick={() => setSelectedApt(apt)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 ${statusCfg.style} border border-transparent hover:border-current/20`}
-                  >
-                    <StatusIcon size={12} strokeWidth={2.5} /> {apt.status || 'Approved'} <Phone size={10} className="ml-0.5 opacity-60" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+          {appointments.map((apt) => (
+            <AppointmentCard key={apt.id || `${apt.date}${apt.time}`} appointment={apt} onStatusClick={setSelectedApt} />
+          ))}
         </div>
       )}
 

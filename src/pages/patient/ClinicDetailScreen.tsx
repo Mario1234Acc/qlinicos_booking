@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { AlertCircle, Calendar, Check, CheckCircle2, ChevronRight, Clock, User } from 'lucide-react';
+import { AlertCircle, Calendar, CheckCircle2, ChevronRight, Clock } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 // shadcn/ui imports
 import { Button } from "@/components/ui/button";
@@ -13,14 +14,15 @@ import {
 import { Header } from '../../components/common/Header';
 import { DOCTORS, SERVICES, USER } from '../../constants/appData';
 import type { Clinic, Doctor } from '../../types';
+import { DoctorSelectionCard } from '../../components/cards/patient/DoctorSelectionCard';
 
 interface ClinicDetailScreenProps {
   clinic: Clinic;
-  onBack: () => void;
   onBook: (details: any) => void;
 }
 
-export const ClinicDetailScreen = ({ clinic, onBack, onBook }: ClinicDetailScreenProps) => {
+export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) => {
+  const navigate = useNavigate();
   const [selectedService, setSelectedService] = useState(SERVICES[0]);
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor>(DOCTORS[0]);
   const [date, setDate] = useState('');
@@ -47,7 +49,7 @@ export const ClinicDetailScreen = ({ clinic, onBack, onBook }: ClinicDetailScree
 
   return (
     <div className="flex flex-col h-full animate-slide-in-right bg-zinc-50 z-30 absolute inset-0">
-      <Header onBack={onBack} title="Book Appointment" />
+      <Header onBack={() => navigate('/patient/home')} title="Book Appointment" />
 
       <main className="flex-grow overflow-y-auto px-6 pb-32 pt-2">
         <div className="w-full h-40 rounded-[32px] mb-8 flex flex-col justify-end p-6 text-white shadow-lg relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: `url(${clinic.image})` }}>
@@ -83,26 +85,7 @@ export const ClinicDetailScreen = ({ clinic, onBack, onBook }: ClinicDetailScree
           <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide -mx-6 px-6">
             {DOCTORS.map((doctor) => {
               const isSelected = selectedDoctor.id === doctor.id;
-              return (
-                <div
-                  key={doctor.id}
-                  onClick={() => setSelectedDoctor(doctor)}
-                  className={`w-36 flex-shrink-0 p-3 rounded-2xl border-2 flex flex-col items-center text-center cursor-pointer transition-all active:scale-[0.98] relative ${
-                    isSelected ? 'border-teal-500 bg-teal-50/50 shadow-sm' : 'border-transparent bg-white shadow-sm hover:border-zinc-200'
-                  }`}
-                >
-                  {isSelected && (
-                    <div className="absolute top-2 right-2 w-5 h-5 bg-teal-500 rounded-full flex items-center justify-center text-white shadow-sm z-10">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
-                  )}
-                  <div className="w-12 h-12 bg-zinc-100 rounded-full flex items-center justify-center text-teal-600 mb-2">
-                    <User size={20} />
-                  </div>
-                  <h4 className="font-bold text-zinc-900 text-sm leading-tight">Dr. {doctor.name}</h4>
-                  <p className="text-[10px] font-medium text-zinc-500 mt-1">{doctor.specialty}</p>
-                </div>
-              );
+              return <DoctorSelectionCard key={doctor.id} doctor={doctor} isSelected={isSelected} onSelect={setSelectedDoctor} />;
             })}
           </div>
         </section>

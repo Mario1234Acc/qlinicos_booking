@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Building2, ChevronDown, Filter, MapPin, Search, Stethoscope } from 'lucide-react';
+import { ChevronDown, Filter, MapPin, Search, Stethoscope } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,14 +10,10 @@ import {
 } from "@/components/ui/dialog";
 
 import { CLINICS } from '../../constants/appData';
-import { SpecialtyBadges } from '../../components/common/SpecialtyBadges';
-import type { Clinic } from '../../types';
+import { ClinicCard } from '../../components/cards/patient/ClinicCard';
 
-interface HomeScreenProps {
-  onSelectClinic: (clinic: Clinic) => void;
-}
-
-export const HomeScreen = ({ onSelectClinic }: HomeScreenProps) => {
+export const HomeScreen = () => {
+  const navigate = useNavigate();
   const [isMapView, setIsMapView] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [filterProvince, setFilterProvince] = useState('All');
@@ -32,7 +29,7 @@ export const HomeScreen = ({ onSelectClinic }: HomeScreenProps) => {
   });
 
   return (
-    <main className="px-6 animate-fade-in pb-32">
+    <main className="px-6 w-full animate-fade-in pb-24">
       <div className="relative mb-6 shadow-sm rounded-full bg-white border border-zinc-100">
         <Search className="absolute left-4 top-4 text-zinc-400" size={20} />
         <input
@@ -69,33 +66,7 @@ export const HomeScreen = ({ onSelectClinic }: HomeScreenProps) => {
       ) : (
         <div className="space-y-5">
           {filteredClinics.length > 0 ? filteredClinics.map((clinic) => (
-            <div
-              key={clinic.id}
-              onClick={() => onSelectClinic(clinic)}
-              className="group rounded-3xl bg-white border border-zinc-100 overflow-hidden shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all cursor-pointer active:scale-[0.98]"
-            >
-              <div className="h-32 w-full relative bg-cover bg-center" style={{ backgroundImage: `url(${clinic.image})` }}>
-                <div className={`absolute inset-0 bg-gradient-to-t ${clinic.color} mix-blend-multiply opacity-60`}></div>
-                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1 text-zinc-800 shadow-sm">
-                  <MapPin size={12} className="text-teal-600" />
-                  <span className="text-[10px] font-bold">{clinic.distance}</span>
-                </div>
-              </div>
-              <div className="p-4 bg-white relative">
-                <div className="absolute -top-8 left-4 w-14 h-14 rounded-2xl bg-white p-1 shadow-md">
-                  <div className="w-full h-full bg-zinc-50 rounded-xl flex items-center justify-center text-teal-600">
-                    <Building2 size={24} strokeWidth={1.5} />
-                  </div>
-                </div>
-                <div className="pl-[72px] mb-2">
-                  <h3 className="font-bold text-zinc-900 leading-tight">{clinic.name}</h3>
-                  <p className="text-xs text-zinc-500 font-medium">{clinic.type}</p>
-                </div>
-                <div className="pt-2">
-                  <SpecialtyBadges specialties={clinic.specialties} />
-                </div>
-              </div>
-            </div>
+            <ClinicCard key={clinic.id} clinic={clinic} onClick={() => navigate(`/patient/clinic/${clinic.id}`)} />
           )) : (
             <div className="text-center py-10 bg-white rounded-3xl border border-zinc-100 shadow-sm mt-4">
               <p className="text-zinc-500 font-medium">No clinics match your filters.</p>

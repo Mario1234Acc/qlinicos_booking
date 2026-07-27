@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AlertOctagon, Bell, Calendar, CheckCircle2, ChevronDown, DoorOpen, Home, LogOut, Users } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,13 +16,13 @@ import type { Appointment, Clinic, Doctor } from '../../types';
 import { ClinicAppointment } from './ClinicAppointment';
 
 interface ClinicDashboardScreenProps {
+  activeTab: 'Home' | 'Appointment' | 'Profile';
   appointments: Appointment[];
   updateAppointment: (id: number, updates: Partial<Appointment>) => void;
-  onSwitchApp: () => void;
 }
 
-export const ClinicDashboardScreen = ({ appointments, updateAppointment, onSwitchApp }: ClinicDashboardScreenProps) => {
-  const [activeTab, setActiveTab] = useState<'Home' | 'Appointment' | 'Profile'>('Home');
+export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointment }: ClinicDashboardScreenProps) => {
+  const navigate = useNavigate();
   const [activeView, setActiveView] = useState<'REQUESTS' | 'SCHEDULE'>('REQUESTS');
   const [approveTarget, setApproveTarget] = useState<Appointment | null>(null);
   const [approveForm, setApproveForm] = useState({ room: 'Consultation Room 1', note: '' });
@@ -109,7 +110,7 @@ export const ClinicDashboardScreen = ({ appointments, updateAppointment, onSwitc
   };
 
   return (
-    <div className="h-screen relative bg-slate-50 flex flex-col font-sans">
+    <div className="h-full relative bg-slate-50 flex flex-col font-sans">
       <header className="bg-teal-500 mb-3 pt-10 pb-24 px-6 rounded-b-[40px] relative shadow-lg overflow-hidden">
         <div className="absolute -top-10 -right-10 w-48 h-48 bg-teal-500/20 blur-3xl rounded-full"></div>
         <div className="absolute top-10 -left-10 w-32 h-32 bg-blue-500/10 blur-2xl rounded-full"></div>
@@ -122,7 +123,7 @@ export const ClinicDashboardScreen = ({ appointments, updateAppointment, onSwitc
             </div>
           </div>
           <button
-            onClick={onSwitchApp}
+            onClick={() => navigate('/')}
             className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white backdrop-blur-md border border-white/10 hover:bg-white/20 active:scale-95 transition-all"
           >
             <LogOut size={18} />
@@ -194,9 +195,9 @@ export const ClinicDashboardScreen = ({ appointments, updateAppointment, onSwitc
       <div className="absolute bottom-6 left-0 right-0 px-6 z-30">
         <nav className="bg-white absolute mx-5 bottom-0 left-0 right-0 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-full py-3.5 px-6 flex justify-between items-center border border-slate-100">
           {[
-            { name: 'Home', icon: Home },
-            { name: 'Appointment', icon: Calendar },
-            { name: 'Profile', icon: Users },
+            { name: 'Home', icon: Home, path: '/clinic/home' },
+            { name: 'Appointment', icon: Calendar, path: '/clinic/appointment' },
+            { name: 'Profile', icon: Users, path: '/clinic/profile' },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.name;
@@ -204,7 +205,7 @@ export const ClinicDashboardScreen = ({ appointments, updateAppointment, onSwitc
               <button
                 key={tab.name}
                 type="button"
-                onClick={() => setActiveTab(tab.name as 'Home' | 'Appointment' | 'Profile')}
+                onClick={() => navigate(tab.path)}
                 className={`relative flex flex-col items-center gap-1 transition-all duration-300 p-2 rounded-xl ${
                   isActive ? 'text-teal-600' : 'text-slate-400 hover:text-slate-600'
                 }`}

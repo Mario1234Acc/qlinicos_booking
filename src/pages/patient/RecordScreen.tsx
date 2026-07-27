@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Eye, Share2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -8,38 +7,21 @@ import {
 } from "@/components/ui/dialog";
 
 import { INITIAL_RECORDS } from '../../constants/appData';
+import { MedicalRecordCard } from '../../components/cards/patient/MedicalRecordCard';
+import type { MedicalRecord } from '../../types';
 
 export const RecordScreen = () => {
-  const [previewSoap, setPreviewSoap] = useState<any | null>(null);
+  const [previewSoap, setPreviewSoap] = useState<MedicalRecord | null>(null);
 
   return (
-    <main className="px-6 animate-fade-in pb-32">
+    <main className="px-6 animate-fade-in pb-24">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-bold text-zinc-900 tracking-tight">Medical History</h2>
       </div>
 
       <div className="space-y-3">
         {INITIAL_RECORDS.map((record) => (
-          <div key={record.id} className="p-4 rounded-2xl bg-white border border-zinc-100 shadow-sm flex items-center justify-between transition-all hover:shadow-md">
-            <div>
-              <h3 className="font-bold text-zinc-900 text-sm mb-0.5">{record.clinic}</h3>
-              <p className="text-[11px] text-zinc-500 font-medium flex items-center gap-1.5">
-                <span className="text-teal-600 font-bold">{record.date}</span> • {record.status}
-              </p>
-            </div>
-
-            <div className="flex gap-2">
-              <button
-                onClick={() => setPreviewSoap(record)}
-                className="w-9 h-9 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center hover:bg-teal-100 transition-colors active:scale-90"
-              >
-                <Eye size={16} />
-              </button>
-              <button className="w-9 h-9 rounded-full bg-zinc-50 text-zinc-600 flex items-center justify-center hover:bg-zinc-100 transition-colors active:scale-90 border border-zinc-100">
-                <Share2 size={16} />
-              </button>
-            </div>
-          </div>
+          <MedicalRecordCard key={record.id} record={record} onPreview={setPreviewSoap} />
         ))}
       </div>
 

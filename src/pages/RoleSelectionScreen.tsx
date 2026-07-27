@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { Check, ChevronRight, Building2, User } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useTypingText } from '../hooks/useTypingText';
 
-interface RoleSelectionScreenProps {
-  onSelectRole: (role: string) => void;
-}
-
-export const RoleSelectionScreen = ({ onSelectRole }: RoleSelectionScreenProps) => {
+export const RoleSelectionScreen = () => {
   const [selected, setSelected] = useState<string | null>(null);
+  const navigate = useNavigate();
   const { text, showCursor } = useTypingText('Welcome to QlinicOS');
   const welcomePart = text.length > 11 ? text.slice(0, 11) : text;
   const brandPart = text.length > 11 ? text.slice(11) : '';
@@ -18,7 +16,7 @@ export const RoleSelectionScreen = ({ onSelectRole }: RoleSelectionScreenProps) 
   ];
 
   return (
-    <div className="min-h-screen bg-white flex flex-col font-sans px-6 py-8 relative overflow-hidden">
+    <div className="min-h-full bg-white flex flex-col font-sans px-6 py-8 relative overflow-hidden">
       <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[40%] bg-teal-400/20 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '4s' }}></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[50%] bg-emerald-400/15 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '5s', animationDelay: '1s' }}></div>
 
@@ -88,7 +86,14 @@ export const RoleSelectionScreen = ({ onSelectRole }: RoleSelectionScreenProps) 
       <div className={`mt-auto pt-8 pb-4 relative z-10 transition-all duration-1000 transform ${text.length >= 'Welcome to QlinicOS'.length ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <button
           disabled={!selected}
-          onClick={() => selected && onSelectRole(selected)}
+          onClick={() => {
+            if (!selected) return;
+            if (selected === 'CLINIC') {
+              navigate('/clinic');
+              return;
+            }
+            navigate('/patient/home');
+          }}
           className={`w-full py-4 rounded-full font-bold text-lg transition-all duration-500 flex items-center justify-center gap-2 ${
             selected
               ? 'bg-teal-600 text-white shadow-[0_8px_30px_rgba(13,148,136,0.3)] active:scale-95 transform translate-y-0'
