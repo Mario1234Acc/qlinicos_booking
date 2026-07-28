@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertOctagon, Bell, Calendar, CheckCircle2, ChevronDown, DoorOpen, Home, LogOut, Users } from 'lucide-react';
+import { AlertOctagon, Bell, Calendar, CheckCircle2, ChevronDown, DoorOpen, Globe, Home, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +14,7 @@ import { ClinicHome } from './ClinicHome';
 import { ClinicProfile } from './ClinicProfile';
 import type { Appointment, Clinic, Doctor } from '../../types';
 import { ClinicAppointment } from './ClinicAppointment';
-import { ExitConfirmDialog } from '../../components/common/ExitConfirmDialog';
+import { useTranslation } from 'react-i18next';
 
 interface ClinicDashboardScreenProps {
   activeTab: 'Home' | 'Appointment' | 'Profile';
@@ -29,6 +29,8 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
   const [approveForm, setApproveForm] = useState({ room: 'Consultation Room 1', note: '' });
   const [rejectTarget, setRejectTarget] = useState<Appointment | null>(null);
   const [rejectForm, setRejectForm] = useState({ reason: 'Fully Booked', customNote: '' });
+  const [showLangDialog, setShowLangDialog] = useState(false);
+  const { i18n } = useTranslation();
 
   const [clinicInfo, setClinicInfo] = useState<Clinic>({ ...CLINICS[0] });
   const [services, setServices] = useState<string[]>(() => [...SERVICES]);
@@ -36,7 +38,6 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
   const [newService, setNewService] = useState('');
   const [editingDoctor, setEditingDoctor] = useState<Doctor | null>(null);
   const [doctorForm, setDoctorForm] = useState({ name: '', specialty: '', exp: '' });
-  const [isExitDialogOpen, setIsExitDialogOpen] = useState(false);
 
   const myClinicAppointments = appointments.filter((appointment) => appointment.clinic.name === CLINICS[0].name);
   const pendingRequests = myClinicAppointments.filter((appointment) => appointment.status === 'Pending');
@@ -111,9 +112,14 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
     }
   };
 
+  const changeLanguage = (lang: string) => {
+    i18n.changeLanguage(lang);
+    setShowLangDialog(false);
+  };
+
   return (
     <div className="h-full relative bg-slate-50 flex flex-col font-sans">
-      <header className="bg-primary mb-3 pt-10 pb-24 px-6 rounded-b-[40px] relative shadow-lg overflow-hidden">
+      <header className="absolute top-0 left-0 z-40 right-0 bg-primary h-32 pt-10 px-6 rounded-b-[40px] shadow-lg overflow-hidden">
         <div className="absolute -top-10 -right-10 w-48 h-48 bg-teal-500/20 blur-3xl rounded-full"></div>
         <div className="absolute top-10 -left-10 w-32 h-32 bg-blue-500/10 blur-2xl rounded-full"></div>
 
@@ -124,19 +130,20 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
               <h1 className="text-xl font-bold text-white leading-tight">Sunrise Admin</h1>
             </div>
           </div>
+
           <button
             type="button"
-            aria-label="Sign out"
-            onClick={() => setIsExitDialogOpen(true)}
+            aria-label="Change Language"
+            onClick={() => setShowLangDialog(true)}
             className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white backdrop-blur-md border border-white/10 hover:bg-white/20 active:scale-95 transition-all"
           >
-            <LogOut size={18} />
+            <Globe size={18} />
           </button>
         </div>
       </header>
 
       {activeTab !== 'Profile' && (
-        <div className="px-6 -mt-12 relative z-10 mb-6">
+        <div className="absolute left-0 right-0 top-38 px-6 -mt-12 z-50 mb-6">
           <div className="flex gap-4">
             <button type="button" onClick={() => navigate('/clinic/appointment')} className="flex-1 text-left bg-white rounded-[24px] p-4 shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden group hover:border-teal-200 transition-colors active:scale-[0.98]">
               <div className="absolute -right-4 -top-4 w-16 h-16 bg-amber-50 rounded-full z-0 transition-transform group-hover:scale-110"></div>
@@ -159,8 +166,9 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
       )}
 
       <main className="flex-grow overflow-y-auto animate-fade-in pb-28">
+
         {activeTab === 'Home' && (
-          <ClinicHome clinicInfo={clinicInfo} appointments={myClinicAppointments} />
+          <ClinicHome appointments={myClinicAppointments} />
         )}
 
         {activeTab === 'Appointment' && (
@@ -210,9 +218,8 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                 key={tab.name}
                 type="button"
                 onClick={() => navigate(tab.path)}
-                className={`relative flex flex-col items-center gap-1 transition-all duration-300 p-2 rounded-xl ${
-                  isActive ? 'text-teal-600' : 'text-slate-400 hover:text-slate-600'
-                }`}
+                className={`relative flex flex-col items-center gap-1 transition-all duration-300 p-2 rounded-xl ${isActive ? 'text-teal-600' : 'text-slate-400 hover:text-slate-600'
+                  }`}
               >
                 <Icon
                   size={24}
@@ -225,6 +232,45 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
           })}
         </nav>
       </div>
+
+      {/* shadcn Dialog Component for Language Selection */}
+      <Dialog open={showLangDialog} onOpenChange={setShowLangDialog}>
+        <DialogContent className="sm:max-w-md rounded-[32px] p-6 bg-white border-zinc-100 shadow-xl">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-zinc-900">Select Language</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3 mt-4">
+            <Button
+              variant="outline"
+              onClick={() => changeLanguage('en')}
+              className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${
+                i18n.language === 'en' 
+                ? 'border-teal-500 bg-teal-100 text-teal-700' 
+                : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-lg">🇬🇧</span>
+                English
+              </div>
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => changeLanguage('km')}
+              className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${
+                i18n.language === 'km' 
+                ? 'border-teal-500 bg-teal-100 text-teal-700' 
+                : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-lg">🇰🇭</span>
+                ខ្មែរ (Khmer)
+              </div>
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* shadcn Dialog Component for Approve */}
       <Dialog open={!!approveTarget} onOpenChange={(open) => !open && setApproveTarget(null)}>
@@ -272,15 +318,15 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
               </div>
 
               <div className="flex gap-3 pt-2">
-                <Button 
+                <Button
                   variant="outline"
-                  onClick={() => setApproveTarget(null)} 
+                  onClick={() => setApproveTarget(null)}
                   className="flex-1 h-12 rounded-xl border-zinc-200 text-zinc-700 font-bold hover:bg-zinc-100"
                 >
                   Cancel
                 </Button>
-                <Button 
-                  onClick={handleConfirmApprove} 
+                <Button
+                  onClick={handleConfirmApprove}
                   className="flex-[2] h-12 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"
                 >
                   <CheckCircle2 size={18} /> Confirm & Notify
@@ -337,9 +383,9 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
               </div>
 
               <div className="flex gap-3 pt-2">
-                <Button 
+                <Button
                   variant="outline"
-                  onClick={() => setRejectTarget(null)} 
+                  onClick={() => setRejectTarget(null)}
                   className="flex-1 h-12 rounded-xl border-zinc-200 text-zinc-700 font-bold hover:bg-zinc-100"
                 >
                   Back
@@ -347,11 +393,10 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                 <Button
                   onClick={handleConfirmReject}
                   disabled={rejectForm.reason === 'Other' && !rejectForm.customNote.trim()}
-                  className={`flex-[2] h-12 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${
-                    rejectForm.reason === 'Other' && !rejectForm.customNote.trim()
+                  className={`flex-[2] h-12 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${rejectForm.reason === 'Other' && !rejectForm.customNote.trim()
                       ? 'bg-red-200 text-white cursor-not-allowed hover:bg-red-200'
                       : 'bg-red-500 hover:bg-red-600 text-white shadow-md'
-                  }`}
+                    }`}
                 >
                   Decline Request
                 </Button>
@@ -360,7 +405,6 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
           )}
         </DialogContent>
       </Dialog>
-      <ExitConfirmDialog open={isExitDialogOpen} onOpenChange={setIsExitDialogOpen} onConfirm={() => navigate('/')} />
     </div>
   );
 };

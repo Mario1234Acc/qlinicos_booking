@@ -224,3 +224,5 @@ export const DEFAULT_APPOINTMENTS: Appointment[] = [
     { title: 'Medications', icon: Pill, content: record.id === 1 ? ['Ibuprofen 400 mg — take as needed for pain.'] : ['No medication prescribed. Corrective lenses recommended.'] },
     { title: 'SOAP', icon: FileText, content: [`Subjective: ${record.soap.subjective}`, `Objective: ${record.soap.objective}`, `Assessment: ${record.soap.assessment}`, `Plan: ${record.soap.plan}`] },
   ];
+
+  export const PROVINCES = ['Phnom Penh', 'Siem Reap', 'Battambang', 'Kampot', 'Sihanoukville', 'Kandal'];

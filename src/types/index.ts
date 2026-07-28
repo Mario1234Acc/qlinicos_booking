@@ -66,3 +66,20 @@ export interface ClinicHomeProps {
   appointments: Appointment[];
   onPatientClick: (appointment: Appointment) => void;
 }
+export interface ClinicProfileProps {
+    clinicInfo: Clinic;
+    services: string[];
+    doctors: Doctor[];
+    newService: string;
+    doctorForm: { name: string; specialty: string; exp: string; workingTime: string; phone: string; };
+    editingDoctor: Doctor | null;
+    onClinicFieldChange: (field: keyof Clinic, value: string) => void;
+    onNewServiceChange: (value: string) => void;
+    onAddService: () => void;
+    onRemoveService: (service: string) => void;
+    onEditDoctor: (doctor: Doctor) => void;
+    onSaveDoctor: () => void;
+    onRemoveDoctor: (id: number) => void;
+    onDoctorFormChange: (field: 'name' | 'specialty' | 'exp', value: string) => void;
+    onClearEditingDoctor?: () => void;
+}

@@ -1,29 +1,12 @@
 import { useState, useRef } from 'react';
-import { Plus, Pencil, Trash2, MapPin, ChevronDown, ChevronRight, Globe, Building2, Stethoscope, Users } from 'lucide-react';
+import { Plus, Pencil, Trash2, MapPin, ChevronDown, ChevronRight, Building2, Stethoscope, Users, Clock } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useTranslation } from 'react-i18next';
-import type { Clinic, Doctor } from '../../types';
-
-const PROVINCES = ['Phnom Penh', 'Siem Reap', 'Battambang', 'Kampot', 'Sihanoukville', 'Kandal'];
-
-interface ClinicProfileProps {
-    clinicInfo: Clinic;
-    services: string[];
-    doctors: Doctor[];
-    newService: string;
-    doctorForm: { name: string; specialty: string; exp: string };
-    editingDoctor: Doctor | null;
-    onClinicFieldChange: (field: keyof Clinic, value: string) => void;
-    onNewServiceChange: (value: string) => void;
-    onAddService: () => void;
-    onRemoveService: (service: string) => void;
-    onEditDoctor: (doctor: Doctor) => void;
-    onSaveDoctor: () => void;
-    onRemoveDoctor: (id: number) => void;
-    onDoctorFormChange: (field: 'name' | 'specialty' | 'exp', value: string) => void;
-    onClearEditingDoctor?: () => void;
-}
+import type { Clinic, ClinicProfileProps, Doctor } from '../../types';
+import { ExitConfirmDialog } from '@/components/common/ExitConfirmDialog';
+import { useNavigate } from 'react-router-dom';
+import { PROVINCES } from '@/constants/appData';
 
 export const ClinicProfile = ({
     clinicInfo,
@@ -42,12 +25,14 @@ export const ClinicProfile = ({
     onDoctorFormChange,
     onClearEditingDoctor,
 }: ClinicProfileProps) => {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     const [serviceToRemove, setServiceToRemove] = useState<string | null>(null);
     const [doctorToRemove, setDoctorToRemove] = useState<Doctor | null>(null);
     const [showDoctorModal, setShowDoctorModal] = useState(false);
-    
-    // State to manage collapsible sections (all collapsed by default to save space)
+    const [isExitDialogOpen, setIsExitDialogOpen] = useState(false);
+
+    const navigate = useNavigate();
+
     const [expandedSections, setExpandedSections] = useState({
         general: false,
         services: false,
@@ -57,11 +42,6 @@ export const ClinicProfile = ({
 
     const profileInputRef = useRef<HTMLInputElement | null>(null);
     const coverInputRef = useRef<HTMLInputElement | null>(null);
-
-    const toggleLanguage = () => {
-        const newLang = i18n.language === 'en' ? 'km' : 'en';
-        i18n.changeLanguage(newLang);
-    };
 
     const toggleSection = (section: keyof typeof expandedSections) => {
         setExpandedSections(prev => ({
@@ -82,7 +62,7 @@ export const ClinicProfile = ({
     };
 
     return (
-        <div className="px-6 space-y-4 pb-12">
+        <div className="px-6 space-y-4 pb-12 mt-38">
 
             {/* Profile & Cover Images */}
             <div className="grid gap-2 mb-6">
@@ -111,7 +91,7 @@ export const ClinicProfile = ({
 
             {/* 1. General Info Collapsible Card */}
             <div className="bg-white border border-zinc-100 rounded-[28px] shadow-sm overflow-hidden transition-all">
-                <div 
+                <div
                     onClick={() => toggleSection('general')}
                     className="w-full flex items-center gap-4 text-left p-4 cursor-pointer hover:bg-slate-50 active:bg-slate-100 transition-colors"
                 >
@@ -178,7 +158,7 @@ export const ClinicProfile = ({
 
             {/* 2. Services Collapsible Card */}
             <div className="bg-white border border-zinc-100 rounded-[28px] shadow-sm overflow-hidden transition-all">
-                <div 
+                <div
                     onClick={() => toggleSection('services')}
                     className="w-full flex items-center gap-4 text-left p-4 cursor-pointer hover:bg-slate-50 active:bg-slate-100 transition-colors"
                 >
@@ -226,7 +206,7 @@ export const ClinicProfile = ({
 
             {/* 3. Doctors Collapsible Card */}
             <div className="bg-white border border-zinc-100 rounded-[28px] shadow-sm overflow-hidden transition-all">
-                <div 
+                <div
                     onClick={() => toggleSection('doctors')}
                     className="w-full flex items-center gap-4 text-left p-4 cursor-pointer hover:bg-slate-50 active:bg-slate-100 transition-colors"
                 >
@@ -243,15 +223,16 @@ export const ClinicProfile = ({
                 {expandedSections.doctors && (
                     <div className="p-5 border-t border-zinc-100 bg-white animate-in fade-in duration-200">
                         <div className="flex justify-end mb-4">
-                            <button 
-                                type="button" 
-                                onClick={() => { 
-                                    onDoctorFormChange('name', ''); 
-                                    onDoctorFormChange('specialty', ''); 
-                                    onDoctorFormChange('exp', ''); 
-                                    onClearEditingDoctor?.(); 
-                                    setShowDoctorModal(true); 
-                                }} 
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onDoctorFormChange('name', '');
+                                    onDoctorFormChange('specialty', '');
+                                    onDoctorFormChange('exp', '');
+                                    onDoctorFormChange('workingTime', '');
+                                    onClearEditingDoctor?.();
+                                    setShowDoctorModal(true);
+                                }}
                                 className="inline-flex items-center gap-2 rounded-2xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 transition active:scale-95"
                             >
                                 <Plus size={16} /> {t('clinicProfile.addStaff', 'Add Staff')}
@@ -263,6 +244,11 @@ export const ClinicProfile = ({
                                     <div className="min-w-0">
                                         <p className="font-bold text-slate-900 truncate">Dr. {doctor.name}</p>
                                         <p className="text-xs text-slate-500 truncate mt-0.5">{doctor.specialty} • {doctor.exp}</p>
+                                        {(doctor as any).workingTime && (
+                                            <p className="text-[11px] text-slate-400 truncate mt-1 flex items-center gap-1.5 font-medium">
+                                                <Clock size={12} className="text-teal-600" /> {(doctor as any).workingTime}
+                                            </p>
+                                        )}
                                     </div>
                                     <div className="flex items-center gap-1.5 shrink-0">
                                         <button type="button" onClick={() => { onEditDoctor(doctor); setShowDoctorModal(true); }} className="rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-white shadow-sm transition flex items-center justify-center">
@@ -279,38 +265,15 @@ export const ClinicProfile = ({
                 )}
             </div>
 
-            {/* 4. Preferences Collapsible Card */}
-            <div className="bg-white border border-zinc-100 rounded-[28px] shadow-sm overflow-hidden transition-all">
-                <div 
-                    onClick={() => toggleSection('preferences')}
-                    className="w-full flex items-center gap-4 text-left p-4 cursor-pointer hover:bg-slate-50 active:bg-slate-100 transition-colors"
-                >
-                    <span className="w-12 h-12 shrink-0 rounded-[18px] bg-slate-50 text-slate-700 flex items-center justify-center">
-                        <Globe size={22} />
-                    </span>
-                    <span className="flex-grow">
-                        <span className="block font-bold text-zinc-900 text-[15px]">{t('common.preferences', 'Preferences')}</span>
-                        <span className="block text-sm text-zinc-500 mt-0.5">{t('common.language', 'Language')}</span>
-                    </span>
-                    <ChevronRight size={20} className={`text-zinc-400 transition-transform duration-300 ${expandedSections.preferences ? 'rotate-90' : ''}`} />
-                </div>
-                
-                {expandedSections.preferences && (
-                    <div className="p-5 border-t border-zinc-100 bg-white animate-in fade-in duration-200">
-                        <button
-                            type="button"
-                            onClick={toggleLanguage}
-                            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm font-bold text-slate-700 hover:bg-slate-100 transition shadow-sm active:scale-95"
-                        >
-                            <Globe size={18} className="text-teal-600" />
-                            {i18n.language === 'en' ? 'ប្តូរទៅភាសាខ្មែរ (Switch to Khmer)' : 'Switch to English'}
-                        </button>
-                    </div>
-                )}
+            {/* 4. Logout */}
+            <div className="bg-red-100 border border-red-500 hover:bg-red-500 rounded-[28px] shadow-sm overflow-hidden transition-all">
+                <button onClick={() => setIsExitDialogOpen(true)} className='w-full py-3 flex items-center justify-center text-red-500 hover:text-white font-semibold'>
+                    Logout
+                </button>
             </div>
 
             {/* --- Modals --- */}
-            
+
             {/* Remove Service Dialog */}
             <Dialog open={!!serviceToRemove} onOpenChange={(open) => !open && setServiceToRemove(null)}>
                 <DialogContent className="sm:max-w-md rounded-[24px] p-6 bg-white border-zinc-100 shadow-xl">
@@ -370,6 +333,24 @@ export const ClinicProfile = ({
                             />
                         </div>
                         <div>
+                            <label className="block text-sm font-semibold text-zinc-700 mb-1.5">{t('common.workingTime', 'Working Time')}</label>
+                            <input
+                                value={doctorForm.workingTime || ''}
+                                onChange={(e) => onDoctorFormChange('workingTime', e.target.value)}
+                                placeholder={t('clinicProfile.workingTimePlaceholder', 'Mon-Fri, 8AM - 5PM')}
+                                className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                            />
+                        </div>
+                            <div>
+                            <label className="block text-sm font-semibold text-zinc-700 mb-1.5">{t('common.phoneNumber', 'Phone Number')}</label>
+                            <input
+                                value={doctorForm.phoneNumber || ''}
+                                onChange={(e) => onDoctorFormChange('phoneNumber', e.target.value)}
+                                placeholder={t('clinicProfile.phoneNumberPlaceholder', '+885 123 456 789')}
+                                className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                            />
+                        </div>
+                        <div>
                             <label className="block text-sm font-semibold text-zinc-700 mb-1.5">{t('common.experience', 'Experience')}</label>
                             <input
                                 value={doctorForm.exp}
@@ -389,6 +370,8 @@ export const ClinicProfile = ({
                     </div>
                 </DialogContent>
             </Dialog>
+
+            <ExitConfirmDialog open={isExitDialogOpen} onOpenChange={setIsExitDialogOpen} onConfirm={() => navigate('/')} />
         </div>
     );
 };

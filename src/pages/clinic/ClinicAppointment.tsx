@@ -26,7 +26,7 @@ export const ClinicAppointment = ({ appointments, activeView, onSelectView, onAp
 
   return (
     <>
-      <div className="px-6 mb-4">
+      <div className="px-6 mb-4 mt-52">
         <div className="flex bg-slate-200/70 backdrop-blur-md p-1.5 rounded-2xl border border-white/50 shadow-sm">
           <button type="button" onClick={() => onSelectView('REQUESTS')} className={`flex-1 py-2.5 text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${activeView === 'REQUESTS' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>Requests {pendingRequestsCount > 0 && <span className="bg-amber-500 text-white px-2 py-0.5 rounded-full text-[10px] shadow-sm">{pendingRequestsCount}</span>}</button>
           <button type="button" onClick={() => onSelectView('SCHEDULE')} className={`flex-1 py-2.5 text-sm font-bold rounded-xl transition-all ${activeView === 'SCHEDULE' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>Master Schedule</button>

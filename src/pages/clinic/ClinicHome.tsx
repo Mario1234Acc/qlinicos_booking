@@ -14,7 +14,7 @@ export const ClinicHome = ({ appointments }: ClinicHomeProps) => {
   const todayLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'short', day: 'numeric' }).format(new Date());
 
   return (
-    <div className="px-6 space-y-6">
+    <div className="px-6 space-y-6 mt-52">
       <section>
         <div className="flex items-end justify-between mb-3">
           <span className="text-xs font-medium text-slate-400">{todayLabel}</span>

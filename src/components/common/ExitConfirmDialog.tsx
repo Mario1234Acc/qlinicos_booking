@@ -1,5 +1,3 @@
-import { LogOut } from 'lucide-react';
-
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
@@ -13,7 +11,6 @@ export const ExitConfirmDialog = ({ open, onOpenChange, onConfirm }: ExitConfirm
   <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent className="sm:max-w-md rounded-[28px] p-6 bg-white border-zinc-100 shadow-xl" showCloseButton={false}>
       <DialogHeader>
-        <div className="w-11 h-11 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center mb-1"><LogOut size={20} /></div>
         <DialogTitle className="text-xl font-bold text-zinc-900">Leave this portal?</DialogTitle>
       </DialogHeader>
       <p className="text-sm text-zinc-500">You will return to the role selection screen.</p>
