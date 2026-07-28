@@ -1,0 +1,34 @@
+{
+  "common": {
+    "add": "Add",
+    "remove": "Remove",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "save": "Save",
+    "name": "Name",
+    "specialty": "Specialty",
+    "experience": "Experience",
+    "preferences": "Preferences",
+    "language": "Language"
+  },
+  "clinicProfile": {
+    "profile": "Profile",
+    "clinicName": "Clinic Name",
+    "type": "Type",
+    "address": "Address",
+    "specialties": "Specialties (comma separated)",
+    "servicesLabel": "Services",
+    "manageServices": "Manage services",
+    "addNewService": "Add new service",
+    "removeServiceTitle": "Remove service",
+    "removeConfirmPrefix": "Are you sure you want to remove",
+    "removeServiceSuffix": "from services? This action cannot be undone.",
+    "doctorsLabel": "Doctors",
+    "manageStaff": "Manage staff",
+    "addStaff": "Add Staff",
+    "editStaff": "Edit staff",
+    "removeStaffTitle": "Remove staff",
+    "removeStaffSuffix": "from staff? This action cannot be undone.",
+    "expPlaceholder": "e.g., 10 Yrs"
+  }
+}

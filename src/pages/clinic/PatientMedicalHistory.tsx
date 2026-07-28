@@ -7,23 +7,18 @@ import type { DetailSection } from '@/types';
 
 const PatientMedicalHistory = () => {
   const navigate = useNavigate();
-  
-  // You can use this ID later to fetch the real data from your backend
   const { appointmentId } = useParams<{ appointmentId: string }>();
-  
-  // DUMMY DATA: Hardcoding the first record for the UI prototype
+ 
   const record = INITIAL_RECORDS[0];
   
   const [selectedSection, setSelectedSection] = useState<DetailSection | null>(null);
   
-  // State for attached files and previewing
   const [attachedFiles, setAttachedFiles] = useState<File[]>([]);
   const [previewFile, setPreviewFile] = useState<File | null>(null);
 
   if (!record) return <Navigate to="/clinic/dashboard" replace />;
   const sections = getDetailSections(record);
 
-  // File handling functions
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const newFiles = Array.from(e.target.files);
@@ -32,11 +27,10 @@ const PatientMedicalHistory = () => {
   };
 
   const removeFile = (e: React.MouseEvent, indexToRemove: number) => {
-    e.stopPropagation(); // Prevent opening the preview when clicking the delete button
+    e.stopPropagation(); 
     setAttachedFiles((prev) => prev.filter((_, index) => index !== indexToRemove));
   };
 
-  // Helper to render file preview securely using object URLs
   const renderFilePreview = () => {
     if (!previewFile) return null;
     

@@ -1,0 +1,34 @@
+{
+  "common": {
+    "add": "បន្ថែម",
+    "remove": "លុប",
+    "cancel": "បោះបង់",
+    "edit": "កែប្រែ",
+    "save": "រក្សាទុក",
+    "name": "ឈ្មោះ",
+    "specialty": "ឯកទេស",
+    "experience": "បទពិសោធន៍",
+    "preferences": "ចំណូលចិត្ត",
+    "language": "ភាសា"
+  },
+  "clinicProfile": {
+    "profile": "ប្រវត្តិរូប",
+    "clinicName": "ឈ្មោះគ្លីនិក",
+    "type": "ប្រភេទ",
+    "address": "អាសយដ្ឋាន",
+    "specialties": "ឯកទេស (បំបែកដោយសញ្ញាក្បៀស)",
+    "servicesLabel": "សេវាកម្ម",
+    "manageServices": "គ្រប់គ្រងសេវាកម្ម",
+    "addNewService": "បន្ថែមសេវាកម្មថ្មី",
+    "removeServiceTitle": "លុបសេវាកម្ម",
+    "removeConfirmPrefix": "តើអ្នកពិតជាចង់លុប",
+    "removeServiceSuffix": "ពីសេវាកម្មមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។",
+    "doctorsLabel": "វេជ្ជបណ្ឌិត",
+    "manageStaff": "គ្រប់គ្រងបុគ្គលិក",
+    "addStaff": "បន្ថែមបុគ្គលិក",
+    "editStaff": "កែប្រែបុគ្គលិក",
+    "removeStaffTitle": "លុបបុគ្គលិក",
+    "removeStaffSuffix": "ពីបុគ្គលិកមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។",
+    "expPlaceholder": "ឧ. ១០ ឆ្នាំ"
+  }
+}
