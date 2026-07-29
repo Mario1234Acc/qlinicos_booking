@@ -210,32 +210,39 @@ export const DEFAULT_APPOINTMENTS: Appointment[] = [
   },
 ];
 
-  export const roles = [
-    { id: 'PATIENT', title: 'Patient Portal', desc: 'Book and manage appointments', icon: User },
-    { id: 'CLINIC', title: 'Facility Admin', desc: 'Manage your clinic schedule', icon: Building2 },
-  ];
+export const roles = [
+  { id: 'PATIENT', title: 'Patient Portal', desc: 'Book and manage appointments', icon: User },
+  { id: 'CLINIC', title: 'Facility Admin', desc: 'Manage your clinic schedule', icon: Building2 },
+];
 
-  export const getDetailSections = (record: (typeof INITIAL_RECORDS)[number]): DetailSection[] => [
-    { title: 'Clinical Notes', icon: ClipboardList, content: `Visit at ${record.clinic} on ${record.date}. Status: ${record.status}. ${record.soap.subjective}` },
-    { title: 'Diagnosis', icon: Stethoscope, content: record.soap.assessment },
-    { title: 'Vital Signs', icon: HeartPulse, content: record.id === 1 ? ['Blood pressure: 120/80 mmHg', 'Temperature: 37.2°C', 'Heart rate: 72 bpm'] : ['Vital signs were stable at the time of examination.'] },
-    { title: 'Physical Examinations', icon: TestTube2, content: record.soap.objective },
-    { title: 'Lab Results', icon: Microscope, content: record.id === 1 ? ['No laboratory tests required for this visit.'] : ['Visual acuity: Right eye 20/40', 'Visual acuity: Left eye 20/20', 'Intraocular pressure: OD 15, OS 14'] },
-    { title: 'Medications', icon: Pill, content: record.id === 1 ? ['Ibuprofen 400 mg — take as needed for pain.'] : ['No medication prescribed. Corrective lenses recommended.'] },
-    { title: 'SOAP', icon: FileText, content: [`Subjective: ${record.soap.subjective}`, `Objective: ${record.soap.objective}`, `Assessment: ${record.soap.assessment}`, `Plan: ${record.soap.plan}`] },
-  ];
+export const getDetailSections = (record: (typeof INITIAL_RECORDS)[number]): DetailSection[] => [
+  { title: 'Clinical Notes', icon: ClipboardList, content: `Visit at ${record.clinic} on ${record.date}. Status: ${record.status}. ${record.soap.subjective}` },
+  { title: 'Diagnosis', icon: Stethoscope, content: record.soap.assessment },
+  { title: 'Vital Signs', icon: HeartPulse, content: record.id === 1 ? ['Blood pressure: 120/80 mmHg', 'Temperature: 37.2°C', 'Heart rate: 72 bpm'] : ['Vital signs were stable at the time of examination.'] },
+  { title: 'Physical Examinations', icon: TestTube2, content: record.soap.objective },
+  { title: 'Lab Results', icon: Microscope, content: record.id === 1 ? ['No laboratory tests required for this visit.'] : ['Visual acuity: Right eye 20/40', 'Visual acuity: Left eye 20/20', 'Intraocular pressure: OD 15, OS 14'] },
+  { title: 'Medications', icon: Pill, content: record.id === 1 ? ['Ibuprofen 400 mg — take as needed for pain.'] : ['No medication prescribed. Corrective lenses recommended.'] },
+  { title: 'SOAP', icon: FileText, content: [`Subjective: ${record.soap.subjective}`, `Objective: ${record.soap.objective}`, `Assessment: ${record.soap.assessment}`, `Plan: ${record.soap.plan}`] },
+];
 
-  export const PROVINCES = ['Phnom Penh', 'Siem Reap', 'Battambang', 'Kampot', 'Sihanoukville', 'Kandal'];
+export const PROVINCES = ['Phnom Penh', 'Siem Reap', 'Battambang', 'Kampot', 'Sihanoukville', 'Kandal'];
 
-const todayString = new Date().toISOString();
+const formatDateString = (date: Date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
-export const DUMMY_APPOINTMENTS = [
+const todayDate = new Date();
+const tomorrowDate = new Date();
+tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+const nextWeekDate = new Date();
+nextWeekDate.setDate(nextWeekDate.getDate() + 5);
+
+export const DUMMY_APPOINTMENTS: Partial<Appointment>[] = [
   {
     id: 1,
     patientName: 'Sokha Chea',
     service: 'General Consultation',
     time: '09:00 AM',
-    date: todayString,
+    date: formatDateString(todayDate),
     doctor: { id: 101, name: 'Mengly', specialty: 'General', exp: '10 Yrs' },
     status: 'Approved',
     // --- Patient Details ---
@@ -259,16 +266,66 @@ export const DUMMY_APPOINTMENTS = [
     patientName: 'Dara Rath',
     service: 'Blood Test & Lab',
     time: '10:30 AM',
-    date: todayString,
+    date: formatDateString(todayDate),
     doctor: { id: 102, name: 'Vannak', specialty: 'Lab', exp: '5 Yrs' },
     status: 'Approved',
+    // --- Patient Details ---
     dob: '1985-11-22',
     gender: 'Male',
     phoneNumber: '+855 98 765 432',
     address: 'BKK1, Phnom Penh',
+    // --- Medical History ---
     clinicalNotes: 'Routine annual blood test checkup.',
     diagnosis: 'Pending lab results.',
-    vitalSigns: ['Blood Pressure: 110/70 mmHg', 'Heart Rate: 72 bpm'],
+    vitalSigns: [
+      'Blood Pressure: 110/70 mmHg',
+      'Heart Rate: 72 bpm'
+    ],
     physicalExam: 'Normal.'
+  },
+  {
+    id: 3,
+    patientName: 'Channary Tep',
+    service: 'Physical Examination',
+    time: '02:00 PM',
+    date: formatDateString(tomorrowDate),
+    doctor: { id: 101, name: 'Mengly', specialty: 'General', exp: '10 Yrs' },
+    status: 'Approved',
+    // --- Patient Details ---
+    dob: '1990-03-10',
+    gender: 'Female',
+    phoneNumber: '+855 11 222 333',
+    address: 'Sen Sok, Phnom Penh',
+    // --- Medical History ---
+    clinicalNotes: 'Pre-employment physical examination. No active complaints.',
+    diagnosis: 'Healthy adult.',
+    vitalSigns: [
+      'Blood Pressure: 115/75 mmHg',
+      'Heart Rate: 68 bpm',
+      'Temperature: 36.5°C'
+    ],
+    physicalExam: 'All systems within normal limits. Fit for work.'
+  },
+  {
+    id: 4,
+    patientName: 'Sopheap Nguon',
+    service: 'Cardiology Review',
+    time: '11:00 AM',
+    date: formatDateString(nextWeekDate),
+    doctor: { id: 103, name: 'Sovann', specialty: 'Cardiology', exp: '15 Yrs' },
+    status: 'Approved',
+    // --- Patient Details ---
+    dob: '1965-08-30',
+    gender: 'Male',
+    phoneNumber: '+855 77 888 999',
+    address: 'Daun Penh, Phnom Penh',
+    // --- Medical History ---
+    clinicalNotes: 'Follow-up for hypertension. Patient reports occasional mild shortness of breath.',
+    diagnosis: 'Essential primary hypertension. Stable.',
+    vitalSigns: [
+      'Blood Pressure: 135/85 mmHg',
+      'Heart Rate: 74 bpm'
+    ],
+    physicalExam: 'Regular heart rhythm, no murmurs. Trace pedal edema.'
   }
 ];
