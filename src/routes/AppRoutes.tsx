@@ -12,6 +12,7 @@ import { MedicalHistoryDetailScreen } from '../pages/patient/MedicalHistoryDetai
 import type { Appointment } from '../types';
 import { PatientLayout } from '@/components/layout/PatientLayout';
 import PatientMedicalHistory from '@/pages/clinic/PatientMedicalHistory';
+import PatientDetail from '@/pages/clinic/PatientDetail';
 
 interface AppRoutesProps {
   currentUser: TelegramUser | null;
@@ -54,7 +55,8 @@ export const AppRoutes = ({ currentUser, globalAppointments, updateAppointment, 
           path="profile"
           element={<ClinicDashboardScreen activeTab="Profile" appointments={globalAppointments} updateAppointment={updateAppointment} />}
         />
-        <Route path="patient-medical-history/:appointmentId" element={<PatientMedicalHistory />} />
+        <Route path="patient-detail/:id" element={<PatientDetail />} />
+        <Route path="patient-medical-history/:id" element={<PatientMedicalHistory />} />
       </Route>
 
       <Route

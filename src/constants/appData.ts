@@ -226,3 +226,49 @@ export const DEFAULT_APPOINTMENTS: Appointment[] = [
   ];
 
   export const PROVINCES = ['Phnom Penh', 'Siem Reap', 'Battambang', 'Kampot', 'Sihanoukville', 'Kandal'];
+
+const todayString = new Date().toISOString();
+
+export const DUMMY_APPOINTMENTS = [
+  {
+    id: 1,
+    patientName: 'Sokha Chea',
+    service: 'General Consultation',
+    time: '09:00 AM',
+    date: todayString,
+    doctor: { id: 101, name: 'Mengly', specialty: 'General', exp: '10 Yrs' },
+    status: 'Approved',
+    // --- Patient Details ---
+    dob: '1992-05-15',
+    gender: 'Female',
+    phoneNumber: '+855 12 345 678',
+    address: '#123, Street 456, Toul Kork, Phnom Penh',
+    // --- Medical History ---
+    clinicalNotes: 'Patient complains of mild fever, fatigue, and headache for the past 2 days. No history of severe allergies.',
+    diagnosis: 'Viral upper respiratory tract infection. Mild dehydration.',
+    vitalSigns: [
+      'Blood Pressure: 120/80 mmHg',
+      'Heart Rate: 78 bpm',
+      'Temperature: 37.8°C',
+      'SpO2: 98%'
+    ],
+    physicalExam: 'Throat slightly red. Lungs clear to auscultation. No visible rashes.'
+  },
+  {
+    id: 2,
+    patientName: 'Dara Rath',
+    service: 'Blood Test & Lab',
+    time: '10:30 AM',
+    date: todayString,
+    doctor: { id: 102, name: 'Vannak', specialty: 'Lab', exp: '5 Yrs' },
+    status: 'Approved',
+    dob: '1985-11-22',
+    gender: 'Male',
+    phoneNumber: '+855 98 765 432',
+    address: 'BKK1, Phnom Penh',
+    clinicalNotes: 'Routine annual blood test checkup.',
+    diagnosis: 'Pending lab results.',
+    vitalSigns: ['Blood Pressure: 110/70 mmHg', 'Heart Rate: 72 bpm'],
+    physicalExam: 'Normal.'
+  }
+];

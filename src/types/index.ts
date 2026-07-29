@@ -22,6 +22,8 @@ export interface Doctor {
   id: number;
   name: string;
   specialty: string;
+  workingTime?: string;
+  phoneNumber?: string;
   exp: string;
 }
 
@@ -53,6 +55,17 @@ export interface Appointment {
   room?: string;
   clinicNote?: string;
   cancelReason?: string;
+
+
+  dob?: string;
+  gender?: string;
+  phoneNumber?: string;
+  address?: string;
+
+  clinicalNotes?: string;
+  diagnosis?: string;
+  vitalSigns?: string[];
+  physicalExam?: string;
 }
 
 export type DetailSection = {
@@ -71,7 +84,7 @@ export interface ClinicProfileProps {
     services: string[];
     doctors: Doctor[];
     newService: string;
-    doctorForm: { name: string; specialty: string; exp: string; workingTime: string; phone: string; };
+    doctorForm: { name: string; specialty: string; exp: string; workingTime: string; phoneNumber: string; };
     editingDoctor: Doctor | null;
     onClinicFieldChange: (field: keyof Clinic, value: string) => void;
     onNewServiceChange: (value: string) => void;
@@ -80,6 +93,6 @@ export interface ClinicProfileProps {
     onEditDoctor: (doctor: Doctor) => void;
     onSaveDoctor: () => void;
     onRemoveDoctor: (id: number) => void;
-    onDoctorFormChange: (field: 'name' | 'specialty' | 'exp', value: string) => void;
+    onDoctorFormChange: (field: 'name' | 'specialty' | 'exp' | 'workingTime' | 'phoneNumber', value: string) => void;
     onClearEditingDoctor?: () => void;
 }

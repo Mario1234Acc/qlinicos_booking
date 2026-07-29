@@ -230,6 +230,7 @@ export const ClinicProfile = ({
                                     onDoctorFormChange('specialty', '');
                                     onDoctorFormChange('exp', '');
                                     onDoctorFormChange('workingTime', '');
+                                    onDoctorFormChange('phoneNumber', '');
                                     onClearEditingDoctor?.();
                                     setShowDoctorModal(true);
                                 }}
