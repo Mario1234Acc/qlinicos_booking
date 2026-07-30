@@ -33,6 +33,7 @@
       }
     }
   },
+
   "home": {
     "searchPlaceholder": "Search clinics, doctors...",
     "filters": "Filters",
@@ -160,16 +161,40 @@
       "Profile": "Profile"
     }
   },
+
   "clinicHome": {
     "noPatients": "No OPD patients today",
     "noPatientsDesc": "Today’s confirmed patient visits will appear here."
   },
+
+  "patientMedicalHistory": {
+    "title": "Patient File",
+    "id": "ID:",
+    "selectCategory": "Select a category to view medical records.",
+    "viewDetails": "View details",
+    "attachmentsLabs": "Attachments & Labs",
+    "tapToUpload": "Tap to upload files",
+    "uploadHint": "PDF, JPG, PNG up to 10MB",
+    "previewNotAvailable": "Preview not available.",
+    "sections": {
+      "clinicalNotes": "Clinical Notes",
+      "noClinicalNotes": "No clinical notes recorded.",
+      "diagnosis": "Diagnosis",
+      "noDiagnosis": "No diagnosis recorded.",
+      "vitalSigns": "Vital Signs",
+      "noVitalSigns": "No vital signs recorded.",
+      "physicalExam": "Physical Examinations",
+      "noPhysicalExam": "No physical examinations recorded."
+    }
+  },
+
   "clinicAppointment": {
     "requests": "Requests",
     "masterSchedule": "Master Schedule",
     "noRequestsTitle": "No Pending Requests",
     "noRequestsDesc": "Your review queue is completely clear."
   },
+
   "appointmentCard": {
     "needsReview": "Needs Review",
     "requestedService": "Requested Service",
@@ -178,6 +203,7 @@
     "approve": "Approve",
     "dr": "Dr."
   },
+
   "clinicCalendar": {
     "appt": "Appt",
     "appts": "Appts",
@@ -194,6 +220,7 @@
       "sat": "Sat"
     }
   },
+
   "clinicProfile": {
     "profile": "Profile",
     "clinicName": "Clinic Name",
@@ -215,6 +242,7 @@
     "expPlaceholder": "e.g., 10 Yrs",
     "generalInfo": "General Information"
   },
+
   "exitConfirm": {
     "title": "Leave this portal?",
     "description": "You will return to the role selection screen.",

@@ -1,8 +1,7 @@
 import { Calendar, FileText, Home, User } from 'lucide-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Header } from '../common/Header';
-import type { TelegramUser } from '../common/Header';
-import type { Appointment } from '../../types';
+import type { Appointment, TelegramUser } from '../../types';
 
 interface PatientLayoutProps {
   currentUser: TelegramUser | null;
