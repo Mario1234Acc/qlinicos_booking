@@ -36,8 +36,9 @@ export const PatientDetail = () => {
   if (!patientData) return null;
 
   return (
-    <div className="bg-slate-50 flex flex-col font-sans relative z-30 pb-20 overflow-scroll">
-      <header className="bg-white px-6 pt-12 pb-4 shadow-sm border-b border-slate-100 sticky top-0 z-40">
+    <div className="h-full bg-slate-50 flex flex-col font-sans relative z-30">
+      
+      <header className="shrink-0 bg-white px-6 pt-12 pb-4 shadow-sm border-b border-slate-100 z-40">
         <div className="flex justify-between items-center">
           <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-colors">
             <ArrowLeft size={20} />
@@ -47,7 +48,8 @@ export const PatientDetail = () => {
         </div>
       </header>
 
-      <main className="px-6 mt-6 space-y-6 animate-in slide-in-from-bottom-4 fade-in duration-300">
+      <main className="flex-grow overflow-y-auto px-6 py-6 pb-28 space-y-6 animate-in slide-in-from-bottom-4 fade-in duration-300">
+        
         <div className="bg-white rounded-[28px] p-6 shadow-sm border border-slate-100 flex items-center gap-5">
           <div className="w-20 h-20 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center shrink-0 border-2 border-teal-100">
             <User size={32} />
