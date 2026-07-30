@@ -14,7 +14,7 @@ const getInitials = (user: TelegramUser) => {
 
 export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
   const { t, i18n } = useTranslation();
-    const [showLangDialog, setShowLangDialog] = useState(false);
+  const [showLangDialog, setShowLangDialog] = useState(false);
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -26,7 +26,7 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
   const greeting = getGreeting();
   const initials = user ? getInitials(user) : 'D';
 
-    const changeLanguage = (lang: string) => {
+  const changeLanguage = (lang: string) => {
     i18n.changeLanguage(lang);
     setShowLangDialog(false);
   };
@@ -42,8 +42,9 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
           <ChevronLeft size={20} />
         </button>
       ) : user ? (
-        <div className="flex items-center gap-3">
-          {user.photo_url ? (
+        <div className="flex items-center justify-between w-full">
+          <div className='className="flex items-center gap-3"'>
+            {user.photo_url ? (
             <img
               src={user.photo_url}
               alt={user.first_name}
@@ -54,43 +55,60 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
               {initials}
             </div>
           )}
-
           <div>
             <p className="text-xs text-zinc-500 font-medium">{greeting}</p>
             <h1 className="text-lg font-bold text-zinc-900 tracking-tight leading-tight">
               {user.first_name} {user.last_name || ''}
             </h1>
           </div>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label="Change Language"
+              onClick={() => setShowLangDialog(true)}
+              className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center text-white backdrop-blur-md border border-teal-100 hover:bg-teal-200 active:scale-95 transition-all"
+            >
+              <Globe className='text-teal-500' size={22} />
+            </button>
+
+            <button
+              className="w-10 h-10 overflow-hidden flex items-center rounded-full justify-center"
+            >
+              <img src={logoQlinicOS} alt="QlinicOS Logo" className="w-15 h-15 object-cover" />
+            </button>
+          </div>
         </div>
       ) : (
         <div className="flex items-center justify-between w-full">
-         <div className='flex items-center gap-3'>
-           <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg shadow-sm border-2 border-white">
-            {initials}
+          <div className='flex items-center gap-3'>
+            <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg shadow-sm border-2 border-white">
+              {initials}
+            </div>
+            <div>
+              <p className="text-xs text-zinc-500 font-medium">{greeting}</p>
+              <h1 className="text-lg font-bold text-zinc-900 tracking-tight leading-tight">
+                {t('common.demoUser')}
+              </h1>
+            </div>
           </div>
-          <div>
-            <p className="text-xs text-zinc-500 font-medium">{greeting}</p>
-            <h1 className="text-lg font-bold text-zinc-900 tracking-tight leading-tight">
-              {t('common.demoUser')}
-            </h1>
-          </div>
-         </div>
-           <div className="flex items-center gap-1">
-           <button
-            type="button"
-            aria-label="Change Language"
-            onClick={() => setShowLangDialog(true)}
-            className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center text-white backdrop-blur-md border border-teal-100 hover:bg-teal-200 active:scale-95 transition-all"
-          >
-            <Globe className='text-teal-500' size={22} />
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label="Change Language"
+              onClick={() => setShowLangDialog(true)}
+              className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center text-white backdrop-blur-md border border-teal-100 hover:bg-teal-200 active:scale-95 transition-all"
+            >
+              <Globe className='text-teal-500' size={22} />
+            </button>
 
-           <button
-            className="w-10 h-10 overflow-hidden flex items-center rounded-full justify-center"
-          >
-            <img src={logoQlinicOS} alt="QlinicOS Logo" className="w-15 h-15 object-cover" />
-          </button>
-         </div>
+            <button
+              className="w-10 h-10 overflow-hidden flex items-center rounded-full justify-center"
+            >
+              <img src={logoQlinicOS} alt="QlinicOS Logo" className="w-15 h-15 object-cover" />
+            </button>
+          </div>
         </div>
       )}
 
@@ -106,7 +124,7 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
         <div className="flex justify-end min-w-[48px]">{rightAction}</div>
       )}
 
-          {/* shadcn Dialog Component for Language Selection */}
+      {/* shadcn Dialog Component for Language Selection */}
       <Dialog open={showLangDialog} onOpenChange={setShowLangDialog}>
         <DialogContent className="sm:max-w-md rounded-[32px] p-6 bg-white border-zinc-100 shadow-xl">
           <DialogHeader>
@@ -116,11 +134,10 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
             <Button
               variant="outline"
               onClick={() => changeLanguage('en')}
-              className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${
-                i18n.language === 'en' 
-                ? 'border-teal-500 bg-teal-50 text-teal-700' 
-                : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
-              }`}
+              className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${i18n.language === 'en'
+                  ? 'border-teal-500 bg-teal-50 text-teal-700'
+                  : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
+                }`}
             >
               <div className="flex items-center gap-3">
                 <span className="text-lg">🇬🇧</span>
@@ -130,11 +147,10 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
             <Button
               variant="outline"
               onClick={() => changeLanguage('km')}
-              className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${
-                i18n.language === 'km' 
-                ? 'border-teal-500 bg-teal-50 text-teal-700' 
-                : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
-              }`}
+              className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${i18n.language === 'km'
+                  ? 'border-teal-500 bg-teal-50 text-teal-700'
+                  : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
+                }`}
             >
               <div className="flex items-center gap-3">
                 <span className="text-lg">🇰🇭</span>
