@@ -160,10 +160,33 @@
       "Profile": "គណនី"
     }
   },
+
   "clinicHome": {
     "noPatients": "គ្មានអ្នកជំងឺពិគ្រោះក្រៅ (OPD) ថ្ងៃនេះទេ",
     "noPatientsDesc": "ការមកពិនិត្យរបស់អ្នកជំងឺដែលបានបញ្ជាក់ថ្ងៃនេះ នឹងបង្ហាញនៅទីនេះ។"
   },
+
+  "patientMedicalHistory": {
+    "title": "ឯកសារអ្នកជំងឺ",
+    "id": "លេខសម្គាល់:",
+    "selectCategory": "ជ្រើសរើសប្រភេទដើម្បីមើលឯកសារវេជ្ជសាស្ត្រ។",
+    "viewDetails": "មើលព័ត៌មានលម្អិត",
+    "attachmentsLabs": "ឯកសារភ្ជាប់ និងមន្ទីរពិសោធន៍",
+    "tapToUpload": "ចុចដើម្បីផ្ទុកឡើងឯកសារ",
+    "uploadHint": "ឯកសារ PDF, JPG, PNG ទំហំត្រឹម 10MB",
+    "previewNotAvailable": "មិនអាចមើលជាមុនបានទេ។",
+    "sections": {
+      "clinicalNotes": "កំណត់ត្រាគ្លីនិក",
+      "noClinicalNotes": "គ្មានកំណត់ត្រាគ្លីនិកទេ។",
+      "diagnosis": "រោគវិនិច្ឆ័យ",
+      "noDiagnosis": "គ្មានរោគវិនិច្ឆ័យទេ។",
+      "vitalSigns": "សញ្ញាជីវិត",
+      "noVitalSigns": "គ្មានសញ្ញាជីវិតទេ។",
+      "physicalExam": "ការពិនិត្យរាងកាយ",
+      "noPhysicalExam": "គ្មានការពិនិត្យរាងកាយទេ។"
+    }
+  },
+
   "clinicAppointment": {
     "requests": "សំណើ",
     "masterSchedule": "កាលវិភាគ",

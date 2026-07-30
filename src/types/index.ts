@@ -1,4 +1,4 @@
-import type { FileText } from "lucide-react";
+import type { FileText, LucideIcon } from "lucide-react";
 
 export interface TelegramUser {
   id: number;
@@ -110,4 +110,10 @@ export interface ClinicProfileProps {
     onRemoveDoctor: (id: number) => void;
     onDoctorFormChange: (field: 'name' | 'specialty' | 'exp' | 'workingTime' | 'phoneNumber', value: string) => void;
     onClearEditingDoctor?: () => void;
+}
+
+export interface Section {
+  title: string;
+  icon: LucideIcon;
+  content: string | string[];
 }

@@ -1,5 +1,4 @@
 import { Navigate, Route, Routes, useParams } from 'react-router-dom';
-import type { TelegramUser } from '../components/common/Header';
 import { CLINICS } from '../constants/appData';
 import { RoleSelectionScreen } from '../pages/RoleSelectionScreen';
 import { ClinicDashboardScreen } from '../pages/clinic/ClinicDashboardScreen';
@@ -9,7 +8,7 @@ import { HomeScreen } from '../pages/patient/HomeScreen';
 import { ProfileScreen } from '../pages/patient/ProfileScreen';
 import { RecordScreen } from '../pages/patient/RecordScreen';
 import { MedicalHistoryDetailScreen } from '../pages/patient/MedicalHistoryDetailScreen';
-import type { Appointment } from '../types';
+import type { Appointment, TelegramUser } from '../types';
 import { PatientLayout } from '@/components/layout/PatientLayout';
 import PatientMedicalHistory from '@/pages/clinic/PatientMedicalHistory';
 import PatientDetail from '@/pages/clinic/PatientDetail';

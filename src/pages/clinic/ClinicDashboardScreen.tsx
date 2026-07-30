@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertOctagon, Bell, Calendar, CheckCircle2, ChevronDown, DoorOpen, Globe, Home, Users } from 'lucide-react';
+import { AlertOctagon, Bell, Calendar, CheckCircle2, ChevronDown, DoorOpen, Home, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -10,7 +10,7 @@ import { ClinicProfile } from './ClinicProfile';
 import type { Appointment, Clinic, Doctor } from '../../types';
 import { ClinicAppointment } from './ClinicAppointment';
 import { useTranslation } from 'react-i18next';
-import { logoQlinicOS } from '@/constants/icons';
+import HeaderClinic from './HeaderClinic';
 
 interface ClinicDashboardScreenProps {
   activeTab: 'Home' | 'Appointment' | 'Profile';
@@ -25,15 +25,21 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
   const [approveForm, setApproveForm] = useState({ room: 'Consultation Room 1', note: '' });
   const [rejectTarget, setRejectTarget] = useState<Appointment | null>(null);
   const [rejectForm, setRejectForm] = useState({ reason: 'Fully Booked', customNote: '' });
-  const [showLangDialog, setShowLangDialog] = useState(false);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   const [clinicInfo, setClinicInfo] = useState<Clinic>({ ...CLINICS[0] });
   const [services, setServices] = useState<string[]>(() => [...SERVICES]);
   const [doctors, setDoctors] = useState<Doctor[]>(() => [...DOCTORS]);
   const [newService, setNewService] = useState('');
   const [editingDoctor, setEditingDoctor] = useState<Doctor | null>(null);
-  const [doctorForm, setDoctorForm] = useState({ name: '', specialty: '', exp: '' });
+
+  const [doctorForm, setDoctorForm] = useState({
+    name: '',
+    specialty: '',
+    exp: '',
+    workingTime: '',
+    phoneNumber: ''
+  });
 
   const myClinicAppointments = appointments.filter((appointment) => appointment.clinic.name === CLINICS[0].name);
   const pendingRequests = myClinicAppointments.filter((appointment) => appointment.status === 'Pending');
@@ -82,69 +88,49 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
 
   const handleEditDoctor = (doctor: Doctor) => {
     setEditingDoctor(doctor);
-    setDoctorForm({ name: doctor.name, specialty: doctor.specialty, exp: doctor.exp });
+    setDoctorForm({
+      name: doctor.name,
+      specialty: doctor.specialty,
+      exp: doctor.exp,
+      workingTime: doctor.workingTime || '',
+      phoneNumber: doctor.phoneNumber || ''
+    });
   };
 
   const handleSaveDoctor = () => {
     const name = doctorForm.name.trim();
     if (!name || !doctorForm.specialty.trim() || !doctorForm.exp.trim()) return;
+
     if (editingDoctor) {
       setDoctors((prev) => prev.map((doc) => (doc.id === editingDoctor.id ? { ...doc, ...doctorForm } : doc)));
       setEditingDoctor(null);
-      setDoctorForm({ name: '', specialty: '', exp: '' });
+      setDoctorForm({ name: '', specialty: '', exp: '', workingTime: '', phoneNumber: '' });
       return;
     }
 
     const nextId = doctors.reduce((maxId, doc) => Math.max(maxId, doc.id), 0) + 1;
-    setDoctors((prev) => [...prev, { id: nextId, name, specialty: doctorForm.specialty.trim(), exp: doctorForm.exp.trim() }]);
-    setDoctorForm({ name: '', specialty: '', exp: '' });
+    setDoctors((prev) => [...prev, {
+      id: nextId,
+      name,
+      specialty: doctorForm.specialty.trim(),
+      exp: doctorForm.exp.trim(),
+      workingTime: doctorForm.workingTime.trim(),
+      phoneNumber: doctorForm.phoneNumber.trim()
+    }]);
+    setDoctorForm({ name: '', specialty: '', exp: '', workingTime: '', phoneNumber: '' });
   };
 
   const handleRemoveDoctor = (id: number) => {
     setDoctors((prev) => prev.filter((doctor) => doctor.id !== id));
     if (editingDoctor?.id === id) {
       setEditingDoctor(null);
-      setDoctorForm({ name: '', specialty: '', exp: '' });
+      setDoctorForm({ name: '', specialty: '', exp: '', workingTime: '', phoneNumber: '' });
     }
-  };
-
-  const changeLanguage = (lang: string) => {
-    i18n.changeLanguage(lang);
-    setShowLangDialog(false);
   };
 
   return (
     <div className="h-full relative bg-slate-50 flex flex-col font-sans">
-      <header className="absolute top-0 left-0 z-40 right-0 bg-primary h-32 pt-10 px-6 rounded-b-[40px] shadow-lg overflow-hidden">
-        <div className="absolute -top-10 -right-10 w-48 h-48 bg-teal-500/20 blur-3xl rounded-full"></div>
-        <div className="absolute top-10 -left-10 w-32 h-32 bg-blue-500/10 blur-2xl rounded-full"></div>
-
-        <div className="flex justify-between items-center relative z-10 mt-2">
-          <div className="flex items-center gap-3">
-            <div>
-              <p className="text-teal-100 text-[10px] font-bold uppercase tracking-widest mb-0.5">{t('clinicDashboard.facilityPortal')}</p>
-              <h1 className="text-xl font-bold text-white leading-tight">{t('clinicDashboard.title')}</h1>
-            </div>
-          </div>
-
-         <div className="flex items-center gap-1">
-           <button
-            type="button"
-            aria-label="Change Language"
-            onClick={() => setShowLangDialog(true)}
-            className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white backdrop-blur-md border border-white/10 hover:bg-white/20 active:scale-95 transition-all"
-          >
-            <Globe size={22} />
-          </button>
-
-           <button
-            className="w-10 h-10 overflow-hidden flex items-center rounded-full justify-center"
-          >
-            <img src={logoQlinicOS} alt="QlinicOS Logo" className="w-15 h-15 object-cover" />
-          </button>
-         </div>
-        </div>
-      </header>
+      <HeaderClinic />
 
       {activeTab !== 'Profile' && (
         <div className="absolute left-0 right-0 top-38 px-6 -mt-12 z-50 mb-6">
@@ -171,7 +157,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
 
       <main className="flex-grow overflow-y-auto animate-fade-in pb-28">
         {activeTab === 'Home' && <ClinicHome />}
-        
+
         {activeTab === 'Appointment' && (
           <ClinicAppointment
             appointments={myClinicAppointments}
@@ -235,45 +221,6 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
           })}
         </nav>
       </div>
-
-      {/* shadcn Dialog Component for Language Selection */}
-      <Dialog open={showLangDialog} onOpenChange={setShowLangDialog}>
-        <DialogContent className="sm:max-w-md rounded-[32px] p-6 bg-white border-zinc-100 shadow-xl">
-          <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-zinc-900">{t('clinicDashboard.selectLanguage')}</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-3 mt-4">
-            <Button
-              variant="outline"
-              onClick={() => changeLanguage('en')}
-              className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${
-                i18n.language === 'en' 
-                ? 'border-teal-500 bg-teal-50 text-teal-700' 
-                : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-lg">🇬🇧</span>
-                English
-              </div>
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => changeLanguage('km')}
-              className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${
-                i18n.language === 'km' 
-                ? 'border-teal-500 bg-teal-50 text-teal-700' 
-                : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-lg">🇰🇭</span>
-                ខ្មែរ (Khmer)
-              </div>
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       {/* shadcn Dialog Component for Approve */}
       <Dialog open={!!approveTarget} onOpenChange={(open) => !open && setApproveTarget(null)}>
@@ -401,8 +348,8 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                   onClick={handleConfirmReject}
                   disabled={rejectForm.reason === 'Other' && !rejectForm.customNote.trim()}
                   className={`flex-[2] h-12 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${rejectForm.reason === 'Other' && !rejectForm.customNote.trim()
-                      ? 'bg-red-200 text-white cursor-not-allowed hover:bg-red-200'
-                      : 'bg-red-500 hover:bg-red-600 text-white shadow-md'
+                    ? 'bg-red-200 text-white cursor-not-allowed hover:bg-red-200'
+                    : 'bg-red-500 hover:bg-red-600 text-white shadow-md'
                     }`}
                 >
                   {t('clinicDashboard.declineBtn')}

@@ -1,18 +1,15 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, FileText, UploadCloud, X, Stethoscope, Activity, Syringe, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, Stethoscope, Syringe, UploadCloud, X, Activity } from 'lucide-react';
 import { Navigate, useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { DUMMY_APPOINTMENTS } from '../../constants/appData';
-
-interface Section {
-  title: string;
-  icon: LucideIcon;
-  content: string | string[];
-}
+import type { Section } from '@/types';
 
 const PatientMedicalHistory = () => {
   const { appointmentId } = useParams<{ appointmentId: string }>();
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
  
   const [selectedSection, setSelectedSection] = useState<Section | null>(null);
   const [attachedFiles, setAttachedFiles] = useState<File[]>([]);
@@ -23,10 +20,28 @@ const PatientMedicalHistory = () => {
   if (!rawRecord) return <Navigate to="/clinic/dashboard" replace />;
 
   const sections: Section[] = [
-    { title: 'Clinical Notes', icon: FileText, content: rawRecord.clinicalNotes },
-    { title: 'Diagnosis', icon: Stethoscope, content: rawRecord.diagnosis },
-    { title: 'Vital Signs', icon: Activity, content: rawRecord.vitalSigns },
-    { title: 'Physical Examinations', icon: Syringe, content: rawRecord.physicalExam }
+    { 
+      title: t('patientMedicalHistory.sections.clinicalNotes'), 
+      icon: FileText, 
+      content: rawRecord.clinicalNotes || t('patientMedicalHistory.sections.noClinicalNotes')
+    },
+    { 
+      title: t('patientMedicalHistory.sections.diagnosis'), 
+      icon: Stethoscope, 
+      content: rawRecord.diagnosis || t('patientMedicalHistory.sections.noDiagnosis') 
+    },
+    { 
+      title: t('patientMedicalHistory.sections.vitalSigns'), 
+      icon: Activity, 
+      content: rawRecord.vitalSigns && rawRecord.vitalSigns.length > 0 
+        ? rawRecord.vitalSigns 
+        : [t('patientMedicalHistory.sections.noVitalSigns')] 
+    },
+    { 
+      title: t('patientMedicalHistory.sections.physicalExam'), 
+      icon: Syringe, 
+      content: rawRecord.physicalExam || t('patientMedicalHistory.sections.noPhysicalExam') 
+    }
   ];
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -53,10 +68,16 @@ const PatientMedicalHistory = () => {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-zinc-500 bg-zinc-50 rounded-xl border border-zinc-100">
         <FileText size={48} className="mb-3 opacity-50" />
-        <p className="font-medium text-sm">Preview not available.</p>
+        <p className="font-medium text-sm">{t('patientMedicalHistory.previewNotAvailable')}</p>
       </div>
     );
   };
+
+  // Safe fallback for date formatting (Fixes the TypeScript Error)
+  const safeDate = rawRecord.date ? new Date(rawRecord.date) : new Date();
+  const formattedDate = new Intl.DateTimeFormat(i18n.language === 'km' ? 'km-KH' : 'en-US', { 
+    dateStyle: 'medium' 
+  }).format(safeDate);
 
   return (
     <div className="h-full bg-zinc-50 flex flex-col overflow-hidden">
@@ -66,8 +87,8 @@ const PatientMedicalHistory = () => {
             <ChevronLeft size={20} />
           </button>
           <div>
-            <h2 className="text-xl font-bold text-zinc-900 tracking-tight">Patient File</h2>
-            <p className="text-xs text-zinc-500">ID: {rawRecord.id} · {new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(rawRecord.date))}</p>
+            <h2 className="text-xl font-bold text-zinc-900 tracking-tight">{t('patientMedicalHistory.title')}</h2>
+            <p className="text-xs text-zinc-500">{t('patientMedicalHistory.id')} {rawRecord.id} · {formattedDate}</p>
           </div>
         </div>
 
@@ -76,7 +97,7 @@ const PatientMedicalHistory = () => {
             <h3 className="font-bold text-zinc-900 text-lg">{rawRecord.patientName}</h3>
             <p className="text-xs font-bold bg-green-100 text-green-500 py-1 px-3 rounded-full uppercase tracking-wider mb-1">{rawRecord.status}</p>
           </div>
-          <p className="text-sm text-zinc-500 mt-1">Select a category to view medical records.</p>
+          <p className="text-sm text-zinc-500 mt-1">{t('patientMedicalHistory.selectCategory')}</p>
         </section>
 
         <div className="space-y-3">
@@ -92,7 +113,7 @@ const PatientMedicalHistory = () => {
                 <span className="w-12 h-12 rounded-[18px] bg-slate-50 text-slate-700 flex items-center justify-center"><Icon size={22} /></span>
                 <span className="flex-grow">
                   <span className="block font-bold text-zinc-900 text-[15px]">{section.title}</span>
-                  <span className="block text-sm text-zinc-500 mt-0.5">View details</span>
+                  <span className="block text-sm text-zinc-500 mt-0.5">{t('patientMedicalHistory.viewDetails')}</span>
                 </span>
                 <ChevronRight size={20} className="text-zinc-400" />
               </button>
@@ -102,12 +123,12 @@ const PatientMedicalHistory = () => {
 
         {/* --- Attach File Section --- */}
         <div className="mt-8 mb-6">
-          <h3 className="font-bold text-zinc-900 mb-3 text-lg">Attachments & Labs</h3>
+          <h3 className="font-bold text-zinc-900 mb-3 text-lg">{t('patientMedicalHistory.attachmentsLabs')}</h3>
           <div className="relative border-2 border-dashed border-zinc-200 rounded-2xl p-6 bg-white hover:bg-zinc-50 transition-colors flex flex-col items-center justify-center text-center shadow-sm">
             <input type="file" multiple onChange={handleFileChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
             <div className="w-12 h-12 bg-zinc-50 rounded-[18px] shadow-sm flex items-center justify-center mb-3 text-teal-600 border border-zinc-100"><UploadCloud size={24} /></div>
-            <p className="font-bold text-zinc-700 text-sm">Tap to upload files</p>
-            <p className="text-xs text-zinc-500 mt-1">PDF, JPG, PNG up to 10MB</p>
+            <p className="font-bold text-zinc-700 text-sm">{t('patientMedicalHistory.tapToUpload')}</p>
+            <p className="text-xs text-zinc-500 mt-1">{t('patientMedicalHistory.uploadHint')}</p>
           </div>
 
           {attachedFiles.length > 0 && (
