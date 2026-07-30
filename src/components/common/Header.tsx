@@ -44,23 +44,25 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
       ) : user ? (
         <div className="flex items-center justify-between w-full">
           <div className='className="flex items-center gap-3"'>
-            {user.photo_url ? (
-            <img
-              src={user.photo_url}
-              alt={user.first_name}
-              className="w-12 h-12 rounded-full border-2 border-white object-cover shadow-sm"
-            />
-          ) : (
-            <div className="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold text-lg shadow-sm border-2 border-white">
-              {initials}
+            <div>
+              {user.photo_url ? (
+                <img
+                  src={user.photo_url}
+                  alt={user.first_name}
+                  className="w-12 h-12 rounded-full border-2 border-white object-cover shadow-sm"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold text-lg shadow-sm border-2 border-white">
+                  {initials}
+                </div>
+              )}
             </div>
-          )}
-          <div>
-            <p className="text-xs text-zinc-500 font-medium">{greeting}</p>
-            <h1 className="text-lg font-bold text-zinc-900 tracking-tight leading-tight">
-              {user.first_name} {user.last_name || ''}
-            </h1>
-          </div>
+            <div>
+              <p className="text-xs text-zinc-500 font-medium">{greeting}</p>
+              <h1 className="text-lg font-bold text-zinc-900 tracking-tight leading-tight">
+                {user.first_name} {user.last_name || ''}
+              </h1>
+            </div>
           </div>
 
           <div className="flex items-center gap-1">
@@ -135,8 +137,8 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
               variant="outline"
               onClick={() => changeLanguage('en')}
               className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${i18n.language === 'en'
-                  ? 'border-teal-500 bg-teal-50 text-teal-700'
-                  : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
+                ? 'border-teal-500 bg-teal-50 text-teal-700'
+                : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                 }`}
             >
               <div className="flex items-center gap-3">
@@ -148,8 +150,8 @@ export const Header = ({ title, user, onBack, rightAction }: HeaderProps) => {
               variant="outline"
               onClick={() => changeLanguage('km')}
               className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${i18n.language === 'km'
-                  ? 'border-teal-500 bg-teal-50 text-teal-700'
-                  : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
+                ? 'border-teal-500 bg-teal-50 text-teal-700'
+                : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                 }`}
             >
               <div className="flex items-center gap-3">
