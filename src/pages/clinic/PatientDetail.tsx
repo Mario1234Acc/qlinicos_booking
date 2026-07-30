@@ -36,7 +36,7 @@ export const PatientDetail = () => {
   if (!patientData) return null;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans relative z-30 pb-20">
+    <div className="bg-slate-50 flex flex-col font-sans relative z-30 pb-20 overflow-scroll">
       <header className="bg-white px-6 pt-12 pb-4 shadow-sm border-b border-slate-100 sticky top-0 z-40">
         <div className="flex justify-between items-center">
           <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-colors">
