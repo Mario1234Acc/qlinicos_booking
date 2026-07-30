@@ -1,14 +1,9 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, FileText, UploadCloud, X, Stethoscope, Activity, Syringe, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, Stethoscope, Syringe, UploadCloud, X, Activity } from 'lucide-react';
 import { Navigate, useParams, useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { DUMMY_APPOINTMENTS } from '../../constants/appData';
-
-interface Section {
-  title: string;
-  icon: LucideIcon;
-  content: string | string[];
-}
+import type { Section } from '@/types';
 
 const PatientMedicalHistory = () => {
   const { appointmentId } = useParams<{ appointmentId: string }>();
@@ -23,10 +18,28 @@ const PatientMedicalHistory = () => {
   if (!rawRecord) return <Navigate to="/clinic/dashboard" replace />;
 
   const sections: Section[] = [
-    { title: 'Clinical Notes', icon: FileText, content: rawRecord.clinicalNotes },
-    { title: 'Diagnosis', icon: Stethoscope, content: rawRecord.diagnosis },
-    { title: 'Vital Signs', icon: Activity, content: rawRecord.vitalSigns },
-    { title: 'Physical Examinations', icon: Syringe, content: rawRecord.physicalExam }
+    { 
+      title: 'Clinical Notes', 
+      icon: FileText, 
+      content: rawRecord.clinicalNotes || 'No clinical notes recorded.' 
+    },
+    { 
+      title: 'Diagnosis', 
+      icon: Stethoscope, 
+      content: rawRecord.diagnosis || 'No diagnosis recorded.' 
+    },
+    { 
+      title: 'Vital Signs', 
+      icon: Activity, 
+      content: rawRecord.vitalSigns && rawRecord.vitalSigns.length > 0 
+        ? rawRecord.vitalSigns 
+        : ['No vital signs recorded.'] 
+    },
+    { 
+      title: 'Physical Examinations', 
+      icon: Syringe, 
+      content: rawRecord.physicalExam || 'No physical examinations recorded.' 
+    }
   ];
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
