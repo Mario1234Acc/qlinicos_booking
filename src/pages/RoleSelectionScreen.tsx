@@ -1,15 +1,23 @@
 import { useState } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useTypingText } from '../hooks/useTypingText';
 import { roles } from '@/constants/appData';
 
 export const RoleSelectionScreen = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const navigate = useNavigate();
-  const { text, showCursor } = useTypingText('Welcome to QlinicOS');
-  const welcomePart = text.length > 11 ? text.slice(0, 11) : text;
-  const brandPart = text.length > 11 ? text.slice(11) : '';
+  const { t } = useTranslation();
+
+  // Dynamically build the text for the typing animation based on the current language
+  const welcomeText = t('roleSelection.welcomeText');
+  const fullMessage = `${welcomeText}QlinicOS`;
+  const { text, showCursor } = useTypingText(fullMessage);
+  
+  // Split the typed string so we can style "QlinicOS" differently
+  const welcomePart = text.length > welcomeText.length ? text.slice(0, welcomeText.length) : text;
+  const brandPart = text.length > welcomeText.length ? text.slice(welcomeText.length) : '';
 
   return (
     <div className="min-h-full bg-white flex flex-col font-sans px-6 py-8 relative overflow-hidden">
@@ -23,8 +31,8 @@ export const RoleSelectionScreen = () => {
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-emerald-400">{brandPart}</span>
           <span className={`inline-block w-1.5 h-8 ml-1.5 bg-primary align-middle ${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100 rounded-full`}></span>
         </h1>
-        <p className={`text-sm text-zinc-500 mt-4 transition-all duration-1000 transform ${text.length >= 'Welcome to QlinicOS'.length ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          Please select your designated role to initialize your secure session.
+        <p className={`text-sm text-zinc-500 mt-4 transition-all duration-1000 transform ${text.length >= fullMessage.length ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+          {t('roleSelection.subtitle')}
         </p>
       </div>
 
@@ -61,8 +69,13 @@ export const RoleSelectionScreen = () => {
                     <Icon size={24} strokeWidth={2} />
                   </div>
                   <div>
-                    <h3 className={`font-bold text-lg mb-0.5 ${isSelected ? 'text-primary' : 'text-primary'}`}>{role.title}</h3>
-                    <p className={`text-xs font-medium ${isSelected ? 'text-zinc-400' : 'text-zinc-500'}`}>{role.desc}</p>
+                    {/* Translates dynamically based on role ID, defaults to role.title if key is missing */}
+                    <h3 className={`font-bold text-lg mb-0.5 ${isSelected ? 'text-primary' : 'text-primary'}`}>
+                      {t(`roleSelection.roles.${role.id}.title`, role.title)}
+                    </h3>
+                    <p className={`text-xs font-medium ${isSelected ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                      {t(`roleSelection.roles.${role.id}.desc`, role.desc)}
+                    </p>
                   </div>
                 </div>
 
@@ -79,7 +92,7 @@ export const RoleSelectionScreen = () => {
         })}
       </div>
 
-      <div className={`mt-auto pt-8 pb-4 relative z-10 transition-all duration-1000 transform ${text.length >= 'Welcome to QlinicOS'.length ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+      <div className={`mt-auto pt-8 pb-4 relative z-10 transition-all duration-1000 transform ${text.length >= fullMessage.length ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <button
           disabled={!selected}
           onClick={() => {
@@ -96,7 +109,7 @@ export const RoleSelectionScreen = () => {
               : 'bg-zinc-200 text-zinc-400 cursor-not-allowed transform translate-y-2'
           }`}
         >
-          Continue <ChevronRight size={20} className={selected ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'} style={{ transition: 'all 0.3s' }} />
+          {t('roleSelection.continue')} <ChevronRight size={20} className={selected ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'} style={{ transition: 'all 0.3s' }} />
         </button>
       </div>
     </div>

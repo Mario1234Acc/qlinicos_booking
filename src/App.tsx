@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
-import type { TelegramUser } from './components/common/Header';
 import { DEFAULT_APPOINTMENTS } from './constants/appData';
 import { AppRoutes } from './routes/AppRoutes';
-import type { Appointment } from './types';
+import type { Appointment, TelegramUser } from './types';
 
 const WebApp = (window as any).Telegram?.WebApp;
 
