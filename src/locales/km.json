@@ -3,13 +3,196 @@
     "add": "បន្ថែម",
     "remove": "លុប",
     "cancel": "បោះបង់",
+    "back": "ត្រឡប់ក្រោយ",
     "edit": "កែប្រែ",
     "save": "រក្សាទុក",
     "name": "ឈ្មោះ",
     "specialty": "ឯកទេស",
     "experience": "បទពិសោធន៍",
     "preferences": "ចំណូលចិត្ត",
-    "language": "ភាសា"
+    "language": "ភាសា",
+    "viewDetails": "មើលព័ត៌មានលម្អិត",
+    "logout": "ចាកចេញ",
+    "goodMorning": "អរុណសួស្តី,",
+    "goodAfternoon": "ទិវាសួស្តី,",
+    "goodEvening": "សាយ័ន្តសួស្តី,",
+    "demoUser": "អ្នកប្រើប្រាស់សាកល្បង"
+  },
+  "roleSelection": {
+    "welcomeText": "សូមស្វាគមន៍មកកាន់ ",
+    "subtitle": "សូមជ្រើសរើសតួនាទីរបស់អ្នកដើម្បីចាប់ផ្តើមសម័យសុវត្ថិភាពរបស់អ្នក។",
+    "continue": "បន្តបន្ទាប់",
+    "roles": {
+      "CLINIC": {
+        "title": "គ្លីនិក / មន្ទីរពេទ្យ",
+        "desc": "គ្រប់គ្រងការណាត់ជួប និងកំណត់ត្រាអ្នកជំងឺ"
+      },
+      "PATIENT": {
+        "title": "អ្នកជំងឺ",
+        "desc": "កក់ការណាត់ជួប និងមើលប្រវត្តិវេជ្ជសាស្រ្តរបស់អ្នក"
+      }
+    }
+  },
+  "home": {
+    "searchPlaceholder": "ស្វែងរកគ្លីនិក វេជ្ជបណ្ឌិត...",
+    "filters": "ចម្រោះ",
+    "listView": "បញ្ជី",
+    "mapView": "ផែនទី",
+    "interactiveMap": "ផែនទី",
+    "simulatedView": "ទិដ្ឋភាពគំរូ",
+    "noClinics": "មិនមានគ្លីនិកដែលត្រូវគ្នានឹងការស្វែងរករបស់អ្នកទេ។",
+    "clearFilters": "លុបចោលការចម្រោះ",
+    "filterClinicsTitle": "ចម្រោះគ្លីនិក",
+    "provinceLabel": "ខេត្តក្នុងប្រទេសកម្ពុជា",
+    "allProvinces": "គ្រប់ខេត្ត/ក្រុង",
+    "specialtyLabel": "ឯកទេស",
+    "allSpecialties": "ឯកទេសទាំងអស់",
+    "reset": "កំណត់ឡើងវិញ",
+    "applyFilters": "អនុវត្ត",
+    "provinces": {
+      "All": "ទាំងអស់",
+      "Phnom Penh": "ភ្នំពេញ",
+      "Siem Reap": "សៀមរាប",
+      "Battambang": "បាត់ដំបង",
+      "Kampot": "កំពត",
+      "Sihanoukville": "ព្រះសីហនុ",
+      "Kandal": "កណ្តាល"
+    },
+    "specialties": {
+      "All": "ទាំងអស់",
+      "General": "ទូទៅ",
+      "Cardiology": "បេះដូង",
+      "Pediatrics": "កុមារ",
+      "Dental": "ធ្មេញ",
+      "Eye Care": "ភ្នែក",
+      "Maternity": "សម្ភព",
+      "Orthopedics": "ឆ្អឹង"
+    }
+  },
+
+  "appointmentScreen": {
+    "title": "កម្មវិធីគ្រប់គ្រងកាលវិភាគ",
+    "noAppointments": "មិនមានការណាត់ជួបខាងមុខទេ",
+    "statusDetails": "ព័ត៌មានលម្អិតពីស្ថានភាព",
+    "statusLabel": "ស្ថានភាព៖",
+    "clinic": "គ្លីនិក",
+    "time": "ពេលវេលា",
+    "room": "បន្ទប់",
+    "instructions": "ការណែនាំ",
+    "contactFacility": "ទាក់ទងគ្លីនិក"
+  },
+
+  "recordScreen": {
+    "title": "ប្រវត្តិវេជ្ជសាស្ត្រ",
+    "addRecordTitle": "បន្ថែមឯកសារវេជ្ជសាស្ត្រ",
+    "hospitalNameLabel": "ឈ្មោះមន្ទីរពេទ្យ / គ្លីនិក",
+    "hospitalNamePlaceholder": "ឧ. មន្ទីរពេទ្យសាន់រ៉ាយ",
+    "dateOfVisitLabel": "កាលបរិច្ឆេទនៃការពិនិត្យ",
+    "uploadDocumentsLabel": "ផ្ទុកឡើងឯកសារ",
+    "tapToUpload": "ចុចដើម្បីផ្ទុកឡើងឯកសារ",
+    "uploadHint": "ឯកសារ PDF, JPG, PNG ទំហំត្រឹម 10MB",
+    "saveRecord": "រក្សាទុកឯកសារ"
+  },
+
+  "medicalHistoryDetail": {
+    "title": "ប្រវត្តិវេជ្ជសាស្ត្រ",
+    "backToHistory": "ត្រឡប់ទៅប្រវត្តិវេជ្ជសាស្ត្រវិញ",
+    "selectCategory": "ជ្រើសរើសប្រភេទដើម្បីមើលឯកសារ។",
+    "viewDetails": "មើលព័ត៌មានលម្អិត",
+    "attachments": "ឯកសារភ្ជាប់",
+    "tapToUpload": "ចុចដើម្បីផ្ទុកឡើងឯកសារ",
+    "uploadHint": "ឯកសារ PDF, JPG, PNG ទំហំត្រឹម 10MB",
+    "previewNotAvailable": "មិនអាចមើលជាមុនសម្រាប់ប្រភេទឯកសារនេះបានទេ។",
+    "unknownFormat": "មិនស្គាល់ទម្រង់"
+  },
+
+  "profileScreen": {
+    "guestUser": "អ្នកប្រើប្រាស់ភ្ញៀវ",
+    "notLinked": "មិនបានភ្ជាប់",
+    "notProvided": "មិនបានផ្តល់",
+    "patientId": "លេខសម្គាល់អ្នកជំងឺ:",
+    "personalInfo": "ព័ត៌មានផ្ទាល់ខ្លួន",
+    "fields": {
+      "name": "ឈ្មោះ",
+      "telegram": "តេឡេក្រាម",
+      "phoneNumber": "លេខទូរស័ព្ទ"
+    }
+  },
+
+  "clinicDetail": {
+    "title": "កក់ការណាត់ជួប",
+    "serviceNeeded": "សេវាកម្មដែលត្រូវការ",
+    "availableSpecialists": "គ្រូពេទ្យឯកទេសដែលមាន",
+    "dateTime": "កាលបរិច្ឆេទ និងម៉ោង",
+    "errorDateTime": "សូមជ្រើសរើសកាលបរិច្ឆេទ និងម៉ោង។",
+    "reasonForVisit": "មូលហេតុនៃការមកពិនិត្យ (ជាជម្រើស)",
+    "reasonPlaceholder": "រៀបរាប់ដោយសង្ខេបពីអាការៈ ឬមូលហេតុនៃការមកពិនិត្យ...",
+    "proceed": "បន្ត",
+    "reviewBooking": "ពិនិត្យការកក់ឡើងវិញ",
+    "facility": "ទីតាំង",
+    "service": "សេវាកម្ម",
+    "specialist": "គ្រូពេទ្យឯកទេស",
+    "dr": "វេជ្ជ.",
+    "schedule": "កាលវិភាគ",
+    "noteToClinic": "ចំណាំទៅកាន់គ្លីនិក",
+    "edit": "កែប្រែ",
+    "confirm": "បញ្ជាក់"
+  },
+  
+  "clinicDashboard": {
+    "facilityPortal": "Facility Portal",
+    "title": "Sunrise Admin",
+    "pendingReq": "សំណើកំពុងរង់ចាំ",
+    "totalAppts": "ការណាត់ជួបសរុប",
+    "selectLanguage": "ជ្រើសរើសភាសា",
+    "approveRequestTitle": "អនុម័តសំណើ",
+    "confirmingSchedule": "កំពុងបញ្ជាក់កាលវិភាគសម្រាប់",
+    "assignRoom": "ចាត់តាំងបន្ទប់",
+    "rooms": {
+      "room1": "បន្ទប់ពិគ្រោះជំងឺ ១",
+      "room2": "បន្ទប់ពិគ្រោះជំងឺ ២",
+      "treatmentA": "បន្ទប់ព្យាបាល A",
+      "lab": "មន្ទីរពិសោធន៍ / ឈាម"
+    },
+    "tabs": {
+      "Home": "ទំព័រដើម",
+      "Appointment": "ការណាត់ជួប",
+      "Profile": "គណនី"
+    }
+  },
+  "clinicHome": {
+    "noPatients": "គ្មានអ្នកជំងឺពិគ្រោះក្រៅ (OPD) ថ្ងៃនេះទេ",
+    "noPatientsDesc": "ការមកពិនិត្យរបស់អ្នកជំងឺដែលបានបញ្ជាក់ថ្ងៃនេះ នឹងបង្ហាញនៅទីនេះ។"
+  },
+  "clinicAppointment": {
+    "requests": "សំណើ",
+    "masterSchedule": "កាលវិភាគ",
+    "noRequestsTitle": "គ្មានសំណើដែលរង់ចាំទេ",
+    "noRequestsDesc": "មិនមានការស្នើសុំដែលត្រូវពិនិត្យនោះទេ។"
+  },
+  "appointmentCard": {
+    "needsReview": "ត្រូវការពិនិត្យ",
+    "requestedService": "សេវាកម្មដែលស្នើសុំ",
+    "specialist": "វេជ្ជបណ្ឌិតឯកទេស",
+    "decline": "បដិសេធ",
+    "approve": "យល់ព្រម",
+    "dr": "វេជ្ជ."
+  },
+  "clinicCalendar": {
+    "appt": "នាក់",
+    "appts": "នាក់",
+    "dr": "វេជ្ជ.",
+    "noAppts": "គ្មានការណាត់ជួបទេ",
+    "enjoyFreeTime": "រីករាយនឹងពេលវេលាទំនេររបស់អ្នក!",
+    "days": {
+      "sun": "អាទិត្យ",
+      "mon": "ច័ន្ទ",
+      "tue": "អង្គារ៍",
+      "wed": "ពុធ",
+      "thu": "ព្រហស្បតិ៍",
+      "fri": "សុក្រ",
+      "sat": "សៅរ៍"
+    }
   },
   "clinicProfile": {
     "profile": "ប្រវត្តិរូប",
@@ -29,6 +212,12 @@
     "editStaff": "កែប្រែបុគ្គលិក",
     "removeStaffTitle": "លុបបុគ្គលិក",
     "removeStaffSuffix": "ពីបុគ្គលិកមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។",
-    "expPlaceholder": "ឧ. ១០ ឆ្នាំ"
+    "expPlaceholder": "ឧ. ១០ ឆ្នាំ",
+    "generalInfo": "ព័ត៌មានទូទៅ"
+  },
+  "exitConfirm": {
+    "title": "ចាកចេញពីផតថលនេះ?",
+    "description": "អ្នកនឹងត្រឡប់ទៅកាន់អេក្រង់ជ្រើសរើសតួនាទីវិញ។",
+    "leave": "ចាកចេញ"
   }
 }

@@ -1,25 +1,23 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Clock, Stethoscope } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 import type { Appointment } from '../../../types';
 import { DUMMY_APPOINTMENTS } from '@/constants/appData';
-import { useNavigate } from 'react-router-dom';
 
 const formatDateString = (date: Date) => 
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-
-const monthNames = [
-  'January', 'February', 'March', 'April', 'May', 'June', 
-  'July', 'August', 'September', 'October', 'November', 'December'
-];
 
 const tomorrowDate = new Date();
 tomorrowDate.setDate(tomorrowDate.getDate() + 1);
 const nextWeekDate = new Date();
 nextWeekDate.setDate(nextWeekDate.getDate() + 5);
 
-
 export const ClinicCalendarCard = () => {
+  const { t, i18n } = useTranslation();
+  const navigation = useNavigate();
+
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(new Date());
   
@@ -33,7 +31,12 @@ export const ClinicCalendarCard = () => {
     (appointment) => appointment.date === selectedDateFormatted
   );
 
-  const navigation = useNavigate();
+  // Dynamic Date Formatters for localization
+  const locale = i18n.language === 'km' ? 'km-KH' : 'en-US';
+  const monthName = new Intl.DateTimeFormat(locale, { month: 'long' }).format(currentMonth);
+  const selectedDateLabel = new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'short', day: 'numeric' }).format(selectedDate);
+
+  const daysOfWeek = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
   return (
     <section className="bg-white rounded-[32px] p-6 shadow-sm border border-slate-100 mb-8">
@@ -48,7 +51,7 @@ export const ClinicCalendarCard = () => {
           <ChevronLeft size={18} />
         </button>
         <h3 className="font-bold text-slate-800 text-sm uppercase tracking-widest">
-          {monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}
+          {monthName} {currentMonth.getFullYear()}
         </h3>
         <button 
           type="button" 
@@ -62,8 +65,10 @@ export const ClinicCalendarCard = () => {
 
       {/* Calendar Grid */}
       <div className="grid grid-cols-7 gap-y-4 gap-x-1 text-center">
-        {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => (
-          <div key={day} className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{day}</div>
+        {daysOfWeek.map((day) => (
+          <div key={day} className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            {t(`clinicCalendar.days.${day}`)}
+          </div>
         ))}
         
         {Array.from({ length: firstDayOfMonth }).map((_, index) => (
@@ -99,11 +104,11 @@ export const ClinicCalendarCard = () => {
       <div className="mt-6 pt-6 border-t border-slate-100">
         <div className="flex items-center justify-between mb-4">
           <h4 className="font-bold text-slate-800 text-sm">
-            {new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).format(selectedDate)}
+            {selectedDateLabel}
           </h4>
           {dayAppointments.length > 0 && (
             <span className="text-[10px] font-bold bg-teal-50 text-teal-700 px-2.5 py-1 rounded-full border border-teal-100">
-              {dayAppointments.length} {dayAppointments.length === 1 ? 'Appt' : 'Appts'}
+              {dayAppointments.length} {dayAppointments.length === 1 ? t('clinicCalendar.appt') : t('clinicCalendar.appts')}
             </span>
           )}
         </div>
@@ -112,7 +117,7 @@ export const ClinicCalendarCard = () => {
           <div className="space-y-3">
             {dayAppointments.map((app) => (
               <div 
-              onClick={() => navigation(`/clinic/patient-detail/${app.id}`)} 
+                onClick={() => navigation(`/clinic/patient-detail/${app.id}`)} 
                 key={app.id} 
                 className="p-4 bg-gray-50 rounded-[20px] border border-slate-100 flex justify-between items-center hover:border-teal-200 hover:shadow-sm transition-all cursor-pointer"
               >
@@ -131,7 +136,7 @@ export const ClinicCalendarCard = () => {
                     {app.time}
                   </p>
                   <p className="text-[10px] text-slate-400 font-medium mt-1">
-                    Dr. {app.doctor?.name}
+                    {t('clinicCalendar.dr')} {app.doctor?.name}
                   </p>
                 </div>
               </div>
@@ -139,8 +144,8 @@ export const ClinicCalendarCard = () => {
           </div>
         ) : (
           <div className="py-6 bg-slate-50 rounded-[20px] border border-dashed border-slate-200 text-center">
-            <p className="text-sm font-bold text-slate-400">No appointments</p>
-            <p className="text-xs text-slate-400 mt-1">Enjoy your free time!</p>
+            <p className="text-sm font-bold text-slate-400">{t('clinicCalendar.noAppts')}</p>
+            <p className="text-xs text-slate-400 mt-1">{t('clinicCalendar.enjoyFreeTime')}</p>
           </div>
         )}
       </div>

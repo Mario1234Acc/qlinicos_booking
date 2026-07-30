@@ -2,12 +2,7 @@ import { useState } from 'react';
 import { AlertOctagon, Bell, Calendar, CheckCircle2, ChevronDown, DoorOpen, Globe, Home, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 import { CLINICS, DOCTORS, SERVICES } from '../../constants/appData';
 import { ClinicHome } from './ClinicHome';
@@ -15,6 +10,7 @@ import { ClinicProfile } from './ClinicProfile';
 import type { Appointment, Clinic, Doctor } from '../../types';
 import { ClinicAppointment } from './ClinicAppointment';
 import { useTranslation } from 'react-i18next';
+import { logoQlinicOS } from '@/constants/icons';
 
 interface ClinicDashboardScreenProps {
   activeTab: 'Home' | 'Appointment' | 'Profile';
@@ -30,7 +26,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
   const [rejectTarget, setRejectTarget] = useState<Appointment | null>(null);
   const [rejectForm, setRejectForm] = useState({ reason: 'Fully Booked', customNote: '' });
   const [showLangDialog, setShowLangDialog] = useState(false);
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [clinicInfo, setClinicInfo] = useState<Clinic>({ ...CLINICS[0] });
   const [services, setServices] = useState<string[]>(() => [...SERVICES]);
@@ -126,19 +122,27 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
         <div className="flex justify-between items-center relative z-10 mt-2">
           <div className="flex items-center gap-3">
             <div>
-              <p className="text-teal-100 text-[10px] font-bold uppercase tracking-widest mb-0.5">Facility Portal</p>
-              <h1 className="text-xl font-bold text-white leading-tight">Sunrise Admin</h1>
+              <p className="text-teal-100 text-[10px] font-bold uppercase tracking-widest mb-0.5">{t('clinicDashboard.facilityPortal')}</p>
+              <h1 className="text-xl font-bold text-white leading-tight">{t('clinicDashboard.title')}</h1>
             </div>
           </div>
 
-          <button
+         <div className="flex items-center gap-1">
+           <button
             type="button"
             aria-label="Change Language"
             onClick={() => setShowLangDialog(true)}
             className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white backdrop-blur-md border border-white/10 hover:bg-white/20 active:scale-95 transition-all"
           >
-            <Globe size={18} />
+            <Globe size={22} />
           </button>
+
+           <button
+            className="w-10 h-10 overflow-hidden flex items-center rounded-full justify-center"
+          >
+            <img src={logoQlinicOS} alt="QlinicOS Logo" className="w-15 h-15 object-cover" />
+          </button>
+         </div>
         </div>
       </header>
 
@@ -151,7 +155,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                 <div className="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center"><Bell size={16} /></div>
                 <span className="text-2xl font-black text-slate-800">{pendingRequests.length}</span>
               </div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider relative z-10 mt-1">Pending Req.</p>
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider relative z-10 mt-1">{t('clinicDashboard.pendingReq')}</p>
             </button>
             <button type="button" onClick={() => navigate('/clinic/appointment')} className="flex-1 text-left bg-white rounded-[24px] p-4 shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden group hover:border-teal-200 transition-colors active:scale-[0.98]">
               <div className="absolute -right-4 -top-4 w-16 h-16 bg-teal-50 rounded-full z-0 transition-transform group-hover:scale-110"></div>
@@ -159,18 +163,15 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                 <div className="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center"><Users size={16} /></div>
                 <span className="text-2xl font-black text-slate-800">{fullSchedule.length}</span>
               </div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider relative z-10 mt-1">Total Appts</p>
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider relative z-10 mt-1">{t('clinicDashboard.totalAppts')}</p>
             </button>
           </div>
         </div>
       )}
 
       <main className="flex-grow overflow-y-auto animate-fade-in pb-28">
-
-        {activeTab === 'Home' && (
-          <ClinicHome appointments={myClinicAppointments} />
-        )}
-
+        {activeTab === 'Home' && <ClinicHome />}
+        
         {activeTab === 'Appointment' && (
           <ClinicAppointment
             appointments={myClinicAppointments}
@@ -226,7 +227,9 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                   strokeWidth={isActive ? 2.5 : 2}
                   className={isActive ? 'transform -translate-y-0.5' : ''}
                 />
-                {isActive && <div className="absolute bottom-0 w-1 h-1 bg-teal-600 rounded-full" />}
+                <span className={`text-[10px] font-medium ${isActive ? 'text-teal-600' : 'text-slate-400'}`}>
+                  {t(`clinicDashboard.tabs.${tab.name}`)}
+                </span>
               </button>
             );
           })}
@@ -237,7 +240,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
       <Dialog open={showLangDialog} onOpenChange={setShowLangDialog}>
         <DialogContent className="sm:max-w-md rounded-[32px] p-6 bg-white border-zinc-100 shadow-xl">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-zinc-900">Select Language</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-zinc-900">{t('clinicDashboard.selectLanguage')}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 mt-4">
             <Button
@@ -245,7 +248,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
               onClick={() => changeLanguage('en')}
               className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${
                 i18n.language === 'en' 
-                ? 'border-teal-500 bg-teal-100 text-teal-700' 
+                ? 'border-teal-500 bg-teal-50 text-teal-700' 
                 : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
               }`}
             >
@@ -259,7 +262,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
               onClick={() => changeLanguage('km')}
               className={`w-full h-14 justify-start px-6 rounded-2xl text-base font-semibold transition-all ${
                 i18n.language === 'km' 
-                ? 'border-teal-500 bg-teal-100 text-teal-700' 
+                ? 'border-teal-500 bg-teal-50 text-teal-700' 
                 : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
               }`}
             >
@@ -276,20 +279,20 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
       <Dialog open={!!approveTarget} onOpenChange={(open) => !open && setApproveTarget(null)}>
         <DialogContent className="sm:max-w-md rounded-[32px] p-6 bg-white border-zinc-100 shadow-xl">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-zinc-900">Approve Request</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-zinc-900">{t('clinicDashboard.approveRequestTitle')}</DialogTitle>
           </DialogHeader>
 
           {approveTarget && (
             <div className="space-y-5 animate-fade-in mt-2">
               <div className="bg-teal-50 p-4 rounded-xl border border-teal-100">
-                <p className="text-xs text-teal-800 font-medium mb-1">Confirming schedule for</p>
+                <p className="text-xs text-teal-800 font-medium mb-1">{t('clinicDashboard.confirmingSchedule')}</p>
                 <h4 className="text-lg font-bold text-teal-900">{approveTarget.patientName || 'Demo User'}</h4>
                 <p className="text-sm text-teal-700 font-semibold mt-1">{approveTarget.date} @ {approveTarget.time}</p>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-2">Assign Room</label>
+                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-2">{t('clinicDashboard.assignRoom')}</label>
                   <div className="relative">
                     <DoorOpen className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" size={18} />
                     <select
@@ -297,21 +300,21 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                       onChange={(e) => setApproveForm({ ...approveForm, room: e.target.value })}
                       className="w-full pl-10 pr-4 py-3 rounded-xl border border-zinc-200 bg-white outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 text-sm font-medium appearance-none"
                     >
-                      <option value="Consultation Room 1">Consultation Room 1</option>
-                      <option value="Consultation Room 2">Consultation Room 2</option>
-                      <option value="Treatment Room A">Treatment Room A</option>
-                      <option value="Lab / Bloodwork">Lab / Bloodwork</option>
+                      <option value="Consultation Room 1">{t('clinicDashboard.rooms.room1')}</option>
+                      <option value="Consultation Room 2">{t('clinicDashboard.rooms.room2')}</option>
+                      <option value="Treatment Room A">{t('clinicDashboard.rooms.treatmentA')}</option>
+                      <option value="Lab / Bloodwork">{t('clinicDashboard.rooms.lab')}</option>
                     </select>
                     <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" size={16} />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-2">Instructions for Patient (Optional)</label>
+                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-2">{t('clinicDashboard.patientInstructions')}</label>
                   <textarea
                     value={approveForm.note}
                     onChange={(e) => setApproveForm({ ...approveForm, note: e.target.value })}
-                    placeholder="e.g., Please fast for 8 hours prior, arrive 15 minutes early..."
+                    placeholder={t('clinicDashboard.instructionsPlaceholder')}
                     className="w-full h-24 p-3 rounded-xl border border-zinc-200 bg-white outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 text-sm resize-none"
                   />
                 </div>
@@ -323,13 +326,13 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                   onClick={() => setApproveTarget(null)}
                   className="flex-1 h-12 rounded-xl border-zinc-200 text-zinc-700 font-bold hover:bg-zinc-100"
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </Button>
                 <Button
                   onClick={handleConfirmApprove}
                   className="flex-[2] h-12 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"
                 >
-                  <CheckCircle2 size={18} /> Confirm & Notify
+                  <CheckCircle2 size={18} /> {t('clinicDashboard.confirmNotify')}
                 </Button>
               </div>
             </div>
@@ -341,7 +344,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
       <Dialog open={!!rejectTarget} onOpenChange={(open) => !open && setRejectTarget(null)}>
         <DialogContent className="sm:max-w-md rounded-[32px] p-6 bg-white border-zinc-100 shadow-xl">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-zinc-900">Decline Request</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-zinc-900">{t('clinicDashboard.declineRequestTitle')}</DialogTitle>
           </DialogHeader>
 
           {rejectTarget && (
@@ -349,34 +352,38 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
               <div className="bg-red-50 p-4 rounded-xl border border-red-100 flex gap-3 items-start">
                 <AlertOctagon className="text-red-500 flex-shrink-0 mt-0.5" size={20} />
                 <div>
-                  <p className="text-sm text-red-900 font-medium">You are declining the appointment request for <strong>{rejectTarget.patientName || 'Demo User'}</strong> on {rejectTarget.date}.</p>
+                  <p className="text-sm text-red-900 font-medium">
+                    {t('clinicDashboard.decliningPrefix')} <strong>{rejectTarget.patientName || 'Demo User'}</strong> {t('clinicDashboard.on')} {rejectTarget.date}.
+                  </p>
                 </div>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-2">Reason for Decline</label>
+                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-2">{t('clinicDashboard.declineReason')}</label>
                   <div className="relative">
                     <select
                       value={rejectForm.reason}
                       onChange={(e) => setRejectForm({ ...rejectForm, reason: e.target.value })}
                       className="w-full pl-4 pr-10 py-3 rounded-xl border border-zinc-200 bg-white outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 text-sm font-medium appearance-none"
                     >
-                      <option value="Fully Booked">Slot Fully Booked</option>
-                      <option value="Doctor Unavailable">Doctor Unavailable</option>
-                      <option value="Service Not Available">Service Not Available</option>
-                      <option value="Other">Other / Custom Reason</option>
+                      <option value="Fully Booked">{t('clinicDashboard.reasons.fullyBooked')}</option>
+                      <option value="Doctor Unavailable">{t('clinicDashboard.reasons.doctorUnavailable')}</option>
+                      <option value="Service Not Available">{t('clinicDashboard.reasons.serviceNotAvailable')}</option>
+                      <option value="Other">{t('clinicDashboard.reasons.other')}</option>
                     </select>
                     <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" size={16} />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-2">Message to Patient {rejectForm.reason === 'Other' && <span className="text-red-500">*</span>}</label>
+                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-2">
+                    {t('clinicDashboard.messageToPatient')} {rejectForm.reason === 'Other' && <span className="text-red-500">*</span>}
+                  </label>
                   <textarea
                     value={rejectForm.customNote}
                     onChange={(e) => setRejectForm({ ...rejectForm, customNote: e.target.value })}
-                    placeholder="Explain why the appointment is declined or suggest an alternative time..."
+                    placeholder={t('clinicDashboard.messagePlaceholder')}
                     className="w-full h-24 p-3 rounded-xl border border-zinc-200 bg-white outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 text-sm resize-none"
                   />
                 </div>
@@ -388,7 +395,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                   onClick={() => setRejectTarget(null)}
                   className="flex-1 h-12 rounded-xl border-zinc-200 text-zinc-700 font-bold hover:bg-zinc-100"
                 >
-                  Back
+                  {t('common.back')}
                 </Button>
                 <Button
                   onClick={handleConfirmReject}
@@ -398,7 +405,7 @@ export const ClinicDashboardScreen = ({ activeTab, appointments, updateAppointme
                       : 'bg-red-500 hover:bg-red-600 text-white shadow-md'
                     }`}
                 >
-                  Decline Request
+                  {t('clinicDashboard.declineBtn')}
                 </Button>
               </div>
             </div>

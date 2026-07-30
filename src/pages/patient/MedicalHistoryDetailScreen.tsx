@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, FileText, UploadCloud, X } from 'lucide-react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { getDetailSections, INITIAL_RECORDS } from '../../constants/appData';
 import type { DetailSection, MedicalRecord } from '@/types';
@@ -13,6 +14,8 @@ interface MedicalHistoryDetailScreenProps {
 export const MedicalHistoryDetailScreen = ({ recordOverride, backPath = '/patient/record' }: MedicalHistoryDetailScreenProps) => {
   const navigate = useNavigate();
   const { recordId } = useParams();
+  const { t } = useTranslation();
+  
   const record = recordOverride ?? INITIAL_RECORDS.find((item) => item.id === Number(recordId));
   
   const [selectedSection, setSelectedSection] = useState<DetailSection | null>(null);
@@ -62,8 +65,8 @@ export const MedicalHistoryDetailScreen = ({ recordOverride, backPath = '/patien
     return (
       <div className="flex flex-col items-center justify-center py-12 text-zinc-500 bg-zinc-50 rounded-xl border border-zinc-100">
         <FileText size={48} className="mb-3 opacity-50" />
-        <p className="font-medium text-sm">Preview not available for this file type.</p>
-        <p className="text-xs mt-1">({previewFile.type || 'Unknown format'})</p>
+        <p className="font-medium text-sm">{t('medicalHistoryDetail.previewNotAvailable')}</p>
+        <p className="text-xs mt-1">({previewFile.type || t('medicalHistoryDetail.unknownFormat')})</p>
       </div>
     );
   };
@@ -74,13 +77,13 @@ export const MedicalHistoryDetailScreen = ({ recordOverride, backPath = '/patien
         <button 
           type="button" 
           onClick={() => navigate(backPath)} 
-          aria-label="Back to medical history" 
+          aria-label={t('medicalHistoryDetail.backToHistory')}
           className="p-2 text-zinc-800 hover:bg-white rounded-full transition-all active:scale-90 shadow-sm border border-zinc-100 bg-white"
         >
           <ChevronLeft size={20} />
         </button>
         <div>
-          <h2 className="text-xl font-bold text-zinc-900 tracking-tight">Medical History</h2>
+          <h2 className="text-xl font-bold text-zinc-900 tracking-tight">{t('medicalHistoryDetail.title')}</h2>
           <p className="text-xs text-zinc-500">{record.clinic} · {record.date}</p>
         </div>
       </div>
@@ -92,7 +95,7 @@ export const MedicalHistoryDetailScreen = ({ recordOverride, backPath = '/patien
             {record.status}
           </p>
         </div>
-        <p className="text-sm text-zinc-500 mt-1">Select a category to view its record.</p>
+        <p className="text-sm text-zinc-500 mt-1">{t('medicalHistoryDetail.selectCategory')}</p>
       </section>
 
       <div className="space-y-3">
@@ -110,7 +113,7 @@ export const MedicalHistoryDetailScreen = ({ recordOverride, backPath = '/patien
               </span>
               <span className="flex-grow">
                 <span className="block font-bold text-zinc-900 text-sm">{section.title}</span>
-                <span className="block text-xs text-zinc-500 mt-0.5">View details</span>
+                <span className="block text-xs text-zinc-500 mt-0.5">{t('medicalHistoryDetail.viewDetails')}</span>
               </span>
               <ChevronRight size={18} className="text-zinc-400" />
             </button>
@@ -120,7 +123,7 @@ export const MedicalHistoryDetailScreen = ({ recordOverride, backPath = '/patien
 
       {/* --- Attach File Section --- */}
       <div className="mt-8 mb-6">
-        <h3 className="font-bold text-zinc-900 mb-3 text-lg">Attachments</h3>
+        <h3 className="font-bold text-zinc-900 mb-3 text-lg">{t('medicalHistoryDetail.attachments')}</h3>
 
         {/* Upload Zone */}
         <div className="relative border-2 border-dashed border-zinc-200 rounded-2xl p-6 bg-zinc-50 hover:bg-zinc-100 transition-colors flex flex-col items-center justify-center text-center">
@@ -129,13 +132,13 @@ export const MedicalHistoryDetailScreen = ({ recordOverride, backPath = '/patien
             multiple
             onChange={handleFileChange}
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            title="Attach files"
+            title={t('medicalHistoryDetail.tapToUpload')}
           />
           <div className="w-12 h-12 bg-white rounded-full shadow-sm flex items-center justify-center mb-3 text-teal-600">
             <UploadCloud size={24} />
           </div>
-          <p className="font-bold text-zinc-700 text-sm">Tap to upload files</p>
-          <p className="text-xs text-zinc-500 mt-1">PDF, JPG, PNG up to 10MB</p>
+          <p className="font-bold text-zinc-700 text-sm">{t('medicalHistoryDetail.tapToUpload')}</p>
+          <p className="text-xs text-zinc-500 mt-1">{t('medicalHistoryDetail.uploadHint')}</p>
         </div>
 
         {/* List of Attached Files */}

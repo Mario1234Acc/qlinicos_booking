@@ -1,5 +1,20 @@
 import type { FileText } from "lucide-react";
 
+export interface TelegramUser {
+  id: number;
+  first_name: string;
+  last_name?: string;
+  username?: string;
+  photo_url?: string;
+}
+
+export interface HeaderProps {
+  title?: string;
+  user?: TelegramUser | null;
+  onBack?: () => void;
+  rightAction?: React.ReactNode;
+}
+
 export interface UserInfo {
   initials: string;
   name: string;

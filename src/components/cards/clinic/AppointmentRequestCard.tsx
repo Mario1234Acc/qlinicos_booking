@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Calendar as CalendarIcon, CheckCircle2, Clock, MessageSquare, Stethoscope, User, ChevronDown } from 'lucide-react';
-
+import { useTranslation } from 'react-i18next';
 import type { Appointment } from '../../../types';
 
 interface AppointmentRequestCardProps {
@@ -10,7 +10,7 @@ interface AppointmentRequestCardProps {
 }
 
 export const AppointmentRequestCard = ({ appointment, onApprove, onDecline }: AppointmentRequestCardProps) => {
-
+  const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -37,7 +37,7 @@ export const AppointmentRequestCard = ({ appointment, onApprove, onDecline }: Ap
         </div>
         <div className="flex flex-col items-end gap-2">
           <div className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-100/50 flex items-center gap-1">
-            <Clock size={10} /> Needs Review
+            <Clock size={10} /> {t('appointmentCard.needsReview')}
           </div>
           <ChevronDown size={20} className={`text-slate-400 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
         </div>
@@ -48,15 +48,15 @@ export const AppointmentRequestCard = ({ appointment, onApprove, onDecline }: Ap
         <div className="mt-5 animate-in slide-in-from-top-2 fade-in duration-200">
           <div className="grid grid-cols-2 gap-3 mb-4 bg-slate-50/50 p-4 rounded-2xl border border-slate-100">
             <div>
-              <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Requested Service</p>
+              <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">{t('appointmentCard.requestedService')}</p>
               <p className="font-semibold text-sm text-slate-900 flex items-center gap-1.5">
                 <Stethoscope size={14} className="text-teal-600" /> {appointment.service}
               </p>
             </div>
             <div>
-              <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Specialist</p>
+              <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">{t('appointmentCard.specialist')}</p>
               <p className="font-semibold text-sm text-slate-900 flex items-center gap-1.5">
-                <User size={14} className="text-teal-600" /> Dr. {appointment.doctor.name}
+                <User size={14} className="text-teal-600" /> {t('appointmentCard.dr')} {appointment.doctor.name}
               </p>
             </div>
             <div className="col-span-2 mt-1 flex items-center gap-2 text-slate-800 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
@@ -81,22 +81,22 @@ export const AppointmentRequestCard = ({ appointment, onApprove, onDecline }: Ap
             <button 
               type="button" 
               onClick={(e) => { 
-                e.stopPropagation(); // Prevents clicking the button from toggling the accordion
+                e.stopPropagation();
                 onDecline(appointment); 
               }} 
               className="flex-1 bg-white border-2 border-slate-100 hover:bg-red-50 hover:border-red-200 hover:text-red-600 text-slate-600 font-bold py-3.5 rounded-2xl text-sm transition-all active:scale-95"
             >
-              Decline
+              {t('appointmentCard.decline')}
             </button>
             <button 
               type="button" 
               onClick={(e) => { 
-                e.stopPropagation(); // Prevents clicking the button from toggling the accordion
+                e.stopPropagation();
                 onApprove(appointment); 
               }} 
               className="flex-[2] bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 rounded-2xl text-sm transition-all active:scale-95 shadow-[0_8px_20px_rgba(2,28,55,0.25)] flex items-center justify-center gap-2"
             >
-              <CheckCircle2 size={18} /> Approve
+              <CheckCircle2 size={18} /> {t('appointmentCard.approve')}
             </button>
           </div>
         </div>

@@ -3,13 +3,196 @@
     "add": "Add",
     "remove": "Remove",
     "cancel": "Cancel",
+    "back": "Back",
     "edit": "Edit",
     "save": "Save",
     "name": "Name",
     "specialty": "Specialty",
     "experience": "Experience",
     "preferences": "Preferences",
-    "language": "Language"
+    "language": "Language",
+    "viewDetails": "View Details",
+    "logout": "Logout",
+    "goodMorning": "Good Morning,",
+    "goodAfternoon": "Good Afternoon,",
+    "goodEvening": "Good Evening,",
+    "demoUser": "Demo User"
+  },
+  "roleSelection": {
+    "welcomeText": "Welcome to ",
+    "subtitle": "Please select your designated role to initialize your secure session.",
+    "continue": "Continue",
+    "roles": {
+      "CLINIC": {
+        "title": "Clinic / Hospital",
+        "desc": "Manage appointments and patient records"
+      },
+      "PATIENT": {
+        "title": "Patient",
+        "desc": "Book appointments and view your medical history"
+      }
+    }
+  },
+  "home": {
+    "searchPlaceholder": "Search clinics, doctors...",
+    "filters": "Filters",
+    "listView": "List View",
+    "mapView": "Map View",
+    "interactiveMap": "Interactive Map",
+    "simulatedView": "Simulated view for prototype",
+    "noClinics": "No clinics match your filters.",
+    "clearFilters": "Clear Filters",
+    "filterClinicsTitle": "Filter Clinics",
+    "provinceLabel": "Province in Cambodia",
+    "allProvinces": "All Provinces",
+    "specialtyLabel": "Specialty",
+    "allSpecialties": "All Specialties",
+    "reset": "Reset",
+    "applyFilters": "Apply Filters",
+    "provinces": {
+      "All": "All",
+      "Phnom Penh": "Phnom Penh",
+      "Siem Reap": "Siem Reap",
+      "Battambang": "Battambang",
+      "Kampot": "Kampot",
+      "Sihanoukville": "Sihanoukville",
+      "Kandal": "Kandal"
+    },
+    "specialties": {
+      "All": "All",
+      "General": "General",
+      "Cardiology": "Cardiology",
+      "Pediatrics": "Pediatrics",
+      "Dental": "Dental",
+      "Eye Care": "Eye Care",
+      "Maternity": "Maternity",
+      "Orthopedics": "Orthopedics"
+    }
+  },
+  
+  "appointmentScreen": {
+    "title": "Schedule Planner",
+    "noAppointments": "No upcoming appointments",
+    "statusDetails": "Status Details",
+    "statusLabel": "Status:",
+    "clinic": "Clinic",
+    "time": "Time",
+    "room": "Room",
+    "instructions": "Instructions",
+    "contactFacility": "Contact Facility"
+  },
+
+  "recordScreen": {
+    "title": "Medical History",
+    "addRecordTitle": "Add Medical Record",
+    "hospitalNameLabel": "Hospital / Clinic Name",
+    "hospitalNamePlaceholder": "e.g. Sunrise Hospital",
+    "dateOfVisitLabel": "Date of Visit",
+    "uploadDocumentsLabel": "Upload Documents",
+    "tapToUpload": "Tap to upload files",
+    "uploadHint": "PDF, JPG, PNG up to 10MB",
+    "saveRecord": "Save Record"
+  },
+
+  "medicalHistoryDetail": {
+    "title": "Medical History",
+    "backToHistory": "Back to medical history",
+    "selectCategory": "Select a category to view its record.",
+    "viewDetails": "View details",
+    "attachments": "Attachments",
+    "tapToUpload": "Tap to upload files",
+    "uploadHint": "PDF, JPG, PNG up to 10MB",
+    "previewNotAvailable": "Preview not available for this file type.",
+    "unknownFormat": "Unknown format"
+  },
+
+  "profileScreen": {
+    "guestUser": "Guest User",
+    "notLinked": "Not linked",
+    "notProvided": "Not provided",
+    "patientId": "Patient ID:",
+    "personalInfo": "Personal Info",
+    "fields": {
+      "name": "Name",
+      "telegram": "Telegram",
+      "phoneNumber": "Phone Number"
+    }
+  },
+
+  "clinicDetail": {
+    "title": "Book Appointment",
+    "serviceNeeded": "Service Needed",
+    "availableSpecialists": "Available Specialists",
+    "dateTime": "Date & Time",
+    "errorDateTime": "Please select a date and time.",
+    "reasonForVisit": "Reason for Visit (Optional)",
+    "reasonPlaceholder": "Briefly describe your symptoms or reason for visit...",
+    "proceed": "Proceed",
+    "reviewBooking": "Review Booking",
+    "facility": "Facility",
+    "service": "Service",
+    "specialist": "Specialist",
+    "dr": "Dr.",
+    "schedule": "Schedule",
+    "noteToClinic": "Note to Clinic",
+    "edit": "Edit",
+    "confirm": "Confirm"
+  },
+
+  "clinicDashboard": {
+    "facilityPortal": "Facility Portal",
+    "title": "Sunrise Admin",
+    "pendingReq": "Pending Req.",
+    "totalAppts": "Total Appts",
+    "selectLanguage": "Select Language",
+    "approveRequestTitle": "Approve Request",
+    "confirmingSchedule": "Confirming schedule for",
+    "assignRoom": "Assign Room",
+    "rooms": {
+      "room1": "Consultation Room 1",
+      "room2": "Consultation Room 2",
+      "treatmentA": "Treatment Room A",
+      "lab": "Lab / Bloodwork"
+    },
+    "tabs": {
+      "Home": "Home",
+      "Appointment": "Appointment",
+      "Profile": "Profile"
+    }
+  },
+  "clinicHome": {
+    "noPatients": "No OPD patients today",
+    "noPatientsDesc": "Today’s confirmed patient visits will appear here."
+  },
+  "clinicAppointment": {
+    "requests": "Requests",
+    "masterSchedule": "Master Schedule",
+    "noRequestsTitle": "No Pending Requests",
+    "noRequestsDesc": "Your review queue is completely clear."
+  },
+  "appointmentCard": {
+    "needsReview": "Needs Review",
+    "requestedService": "Requested Service",
+    "specialist": "Specialist",
+    "decline": "Decline",
+    "approve": "Approve",
+    "dr": "Dr."
+  },
+  "clinicCalendar": {
+    "appt": "Appt",
+    "appts": "Appts",
+    "dr": "Dr.",
+    "noAppts": "No appointments",
+    "enjoyFreeTime": "Enjoy your free time!",
+    "days": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    }
   },
   "clinicProfile": {
     "profile": "Profile",
@@ -29,6 +212,12 @@
     "editStaff": "Edit staff",
     "removeStaffTitle": "Remove staff",
     "removeStaffSuffix": "from staff? This action cannot be undone.",
-    "expPlaceholder": "e.g., 10 Yrs"
+    "expPlaceholder": "e.g., 10 Yrs",
+    "generalInfo": "General Information"
+  },
+  "exitConfirm": {
+    "title": "Leave this portal?",
+    "description": "You will return to the role selection screen.",
+    "leave": "Leave"
   }
 }

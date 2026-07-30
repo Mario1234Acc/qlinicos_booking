@@ -269,7 +269,7 @@ export const ClinicProfile = ({
             {/* 4. Logout */}
             <div className="bg-red-100 border border-red-500 hover:bg-red-500 rounded-[28px] shadow-sm overflow-hidden transition-all">
                 <button onClick={() => setIsExitDialogOpen(true)} className='w-full py-3 flex items-center justify-center text-red-500 hover:text-white font-semibold'>
-                    Logout
+                    {t('common.logout', 'Logout')}
                 </button>
             </div>
 

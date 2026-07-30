@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, Calendar, CheckCircle2, ChevronRight, Clock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-
-// shadcn/ui imports
+import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,7 +9,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-
 import { Header } from '../../components/common/Header';
 import { DOCTORS, SERVICES, USER } from '../../constants/appData';
 import type { Clinic, Doctor } from '../../types';
@@ -23,6 +21,8 @@ interface ClinicDetailScreenProps {
 
 export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  
   const [selectedService, setSelectedService] = useState(SERVICES[0]);
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor>(DOCTORS[0]);
   const [date, setDate] = useState('');
@@ -35,7 +35,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
 
   const handleProceed = () => {
     if (!date || !time) {
-      setErrorMsg('Please select a date and time.');
+      setErrorMsg(t('clinicDetail.errorDateTime'));
       return;
     }
     setErrorMsg('');
@@ -49,7 +49,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
 
   return (
     <div className="flex flex-col animate-slide-in-right bg-zinc-50 z-30 absolute inset-0">
-      <Header onBack={() => navigate('/patient/home')} title="Book Appointment" />
+      <Header onBack={() => navigate('/patient/home')} title={t('clinicDetail.title')} />
 
       <main className="flex-grow overflow-y-auto px-6 pb-32 pt-2">
         <div className="w-full h-40 rounded-[32px] mb-8 flex flex-col justify-end p-6 text-white shadow-lg relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: `url(${clinic.image})` }}>
@@ -63,7 +63,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
         </div>
 
         <section className="mb-8">
-          <h3 className="font-bold text-zinc-900 mb-3 tracking-tight">Service Needed</h3>
+          <h3 className="font-bold text-zinc-900 mb-3 tracking-tight">{t('clinicDetail.serviceNeeded')}</h3>
           <div className="flex flex-wrap gap-2">
             {SERVICES.map((service) => (
               <button
@@ -80,7 +80,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
         </section>
 
         <section className="mb-8">
-          <h3 className="font-bold text-zinc-900 mb-3 tracking-tight">Available Specialists</h3>
+          <h3 className="font-bold text-zinc-900 mb-3 tracking-tight">{t('clinicDetail.availableSpecialists')}</h3>
           <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide -mx-6 px-6">
             {DOCTORS.map((doctor) => {
               const isSelected = selectedDoctor.id === doctor.id;
@@ -90,7 +90,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
         </section>
 
         <section className="mb-6">
-          <h3 className="font-bold text-zinc-900 mb-3 tracking-tight">Date & Time</h3>
+          <h3 className="font-bold text-zinc-900 mb-3 tracking-tight">{t('clinicDetail.dateTime')}</h3>
           <div className="flex gap-3 bg-white p-2 rounded-2xl shadow-sm border border-zinc-100">
             <div className="relative flex-1">
               <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-teal-600" size={16} />
@@ -117,11 +117,11 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
         </section>
 
         <section className="mb-4">
-          <h3 className="font-bold text-zinc-900 mb-2 tracking-tight">Reason for Visit (Optional)</h3>
+          <h3 className="font-bold text-zinc-900 mb-2 tracking-tight">{t('clinicDetail.reasonForVisit')}</h3>
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Briefly describe your symptoms or reason for visit..."
+            placeholder={t('clinicDetail.reasonPlaceholder')}
             className="w-full h-24 p-4 rounded-2xl bg-white border border-zinc-200 outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm resize-none shadow-sm"
           />
         </section>
@@ -131,7 +131,7 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
           type="button"
           className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-full shadow-[0_8px_20px_rgba(2,28,55,0.3)] transition-all active:scale-95 flex items-center justify-center gap-2 text-lg"
         >
-          Proceed <ChevronRight size={20} />
+          {t('clinicDetail.proceed')} <ChevronRight size={20} />
         </button>
       </main>
 
@@ -139,32 +139,32 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
       <Dialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
         <DialogContent className="sm:max-w-md rounded-[32px] p-6 bg-white border-zinc-100 shadow-xl">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-zinc-900">Review Booking</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-zinc-900">{t('clinicDetail.reviewBooking')}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 animate-fade-in mt-2">
             <div className="w-full bg-white border border-zinc-100 rounded-2xl p-5 space-y-4 shadow-sm">
               <div className="flex flex-col border-b border-zinc-100 pb-3">
-                <span className="text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-1">Facility</span>
+                <span className="text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-1">{t('clinicDetail.facility')}</span>
                 <span className="font-bold text-zinc-900 text-lg">{clinic.name}</span>
               </div>
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
-                <span className="text-zinc-500 text-sm font-medium">Service</span>
+                <span className="text-zinc-500 text-sm font-medium">{t('clinicDetail.service')}</span>
                 <span className="font-bold bg-teal-50 text-teal-700 px-3 py-1 rounded-lg text-sm">{selectedService}</span>
               </div>
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
-                <span className="text-zinc-500 text-sm font-medium">Specialist</span>
-                <span className="font-bold text-zinc-900 text-sm">Dr. {selectedDoctor.name}</span>
+                <span className="text-zinc-500 text-sm font-medium">{t('clinicDetail.specialist')}</span>
+                <span className="font-bold text-zinc-900 text-sm">{t('clinicDetail.dr')} {selectedDoctor.name}</span>
               </div>
               <div className="flex justify-between items-center pb-3 border-b border-zinc-100">
-                <span className="text-zinc-500 text-sm font-medium">Schedule</span>
+                <span className="text-zinc-500 text-sm font-medium">{t('clinicDetail.schedule')}</span>
                 <span className="font-bold text-sm text-right text-zinc-900">
                   <span className="text-teal-600">{date}</span> <br /> {time}
                 </span>
               </div>
               {note && (
                 <div className="flex flex-col pt-1">
-                  <span className="text-zinc-500 text-sm font-medium mb-1">Note to Clinic</span>
+                  <span className="text-zinc-500 text-sm font-medium mb-1">{t('clinicDetail.noteToClinic')}</span>
                   <span className="text-zinc-700 text-sm italic">"{note}"</span>
                 </div>
               )}
@@ -176,13 +176,13 @@ export const ClinicDetailScreen = ({ clinic, onBook }: ClinicDetailScreenProps) 
                 onClick={() => setShowConfirmModal(false)}
                 className="flex-1 h-12 rounded-xl border-zinc-200 text-zinc-700 font-bold hover:bg-zinc-100"
               >
-                Edit
+                {t('clinicDetail.edit')}
               </Button>
               <Button
                 onClick={handleConfirm}
                 className="flex-[2] h-12 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"
               >
-                <CheckCircle2 size={18} /> Confirm
+                <CheckCircle2 size={18} /> {t('clinicDetail.confirm')}
               </Button>
             </div>
           </div>
